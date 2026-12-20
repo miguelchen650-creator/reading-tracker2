@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>My Reading Collection</title>
+<meta name="claude:search" content="A personal reading journal for 30 books: a 27-book main list plus three weekly learning books. Dashboard, typographic book cards, page-based progress, ratings and reviews, statistics, and an interactive knowledge network that links concepts, themes and ideas across the books. Navy, terracotta and teal mid-century magazine look, similar to a book tracker or concept map.">
+<link rel="preload" href="fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/fonts.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F3EBDD"><meta name="application-name" content="Reading"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Reading"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script src="config.js"></script>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1c2a44;--mut:#5b6f8c;--sage:#8fa68e;--navy:#1c2a44;--line:#e4dccb;--sh:0 4px 18px rgba(28,42,68,.09);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22304d;--card:#2c3d60;--ink:#f3eee3;--mut:#b4c3dc;--sage:#9db79c;--navy:#f3eee3;--line:#3d4f74;--sh:0 4px 18px rgba(0,0,0,.18)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}h1,h2,h3{font-weight:600;margin:0}
+.sans,button,select,input{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:44px 0 18px}.eyebrow{font:600 12px system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+h1{font-size:clamp(34px,6vw,62px);letter-spacing:-.02em;margin:6px 0 8px}.sub{color:var(--mut);max-width:640px}
+.hero{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin:22px 0}
+.t{aspect-ratio:2/3;border-radius:8px;padding:8px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--sh);cursor:pointer;border:0;text-align:left;font-family:Georgia,serif;overflow:hidden;transition:transform .15s}
+.t:hover{transform:translateY(-3px)}.t b{font:600 10px system-ui,sans-serif;opacity:.8}.t span{font-size:11.5px;line-height:1.2;font-weight:600}.t i{font:normal 9px system-ui,sans-serif;opacity:.85}
+.note{font:13px system-ui,sans-serif;color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:0 0 14px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.k{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);border:1px solid var(--line)}.k b{display:block;font-size:26px;letter-spacing:-.01em}.k small{font:12px system-ui,sans-serif;color:var(--mut)}
+section{margin:38px 0}h2{font-size:28px;margin-bottom:12px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.panel{background:var(--card);border-radius:16px;padding:18px;box-shadow:var(--sh);border:1px solid var(--line)}
+.panel h3{font-size:17px;margin-bottom:10px}.r{display:grid;grid-template-columns:96px 1fr 34px;gap:8px;align-items:center;font:13px system-ui,sans-serif;margin:5px 0}
+.bar{height:12px;background:var(--line);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sage);border-radius:8px}
+.pg .r{grid-template-columns:24px 1fr 38px;margin:2px 0;font-size:11px}.pg .bar{height:8px}.pg .bar i{background:var(--mut)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.ctl input,.ctl select{padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:14px}.ctl input{flex:1 1 220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.c{background:var(--card);border-radius:16px;box-shadow:var(--sh);border:1px solid var(--line);padding:14px;display:flex;gap:12px;flex-direction:column}
+.c .t{width:100%;aspect-ratio:3/2}.c h3{font-size:18px;line-height:1.25}.by{color:var(--mut);font-size:14px}
+.ch{display:flex;flex-wrap:wrap;gap:5px}.ch span{font:600 11px system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);padding:3px 9px;border-radius:20px;color:var(--mut)}
+.ch .g{background:var(--sage);color:#fff;border-color:var(--sage)}
+.pr{font:13px system-ui,sans-serif}.pr select,.pr input{width:100%;margin-top:6px}.pr select{padding:7px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+button.b{font:600 13px system-ui,sans-serif;background:var(--navy);color:var(--bg);border:0;border-radius:10px;padding:9px 12px;cursor:pointer}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}.rec .panel p{margin:0 0 8px;color:var(--mut);font-size:14px}.rec li{font-size:14px;margin:3px 0}
+#m{position:fixed;inset:0;background:rgba(28,42,68,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}#m.o{display:flex}
+#mb{background:var(--card);border-radius:18px;max-width:700px;width:100%;max-height:90vh;overflow:auto;padding:22px}
+#mb dl{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;font-size:14px}#mb dt{font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}#mb dd{margin:0}
+a{color:var(--mut)}footer{padding:20px 0 50px;color:var(--mut);font-size:13px}
+.ov{height:14px}.sv{width:100%;height:auto}.sv text{font:10px system-ui,sans-serif;fill:var(--mut)}
+.nav{display:flex;gap:8px;margin:4px 0 6px}.nav button{font:600 14px system-ui,sans-serif;padding:9px 20px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--mut);cursor:pointer}.nav button.on{background:var(--navy);color:var(--bg);border-color:var(--navy)}
+.view{display:none}.view.on{display:block}
+.pp{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}.pp label{font:600 11px system-ui,sans-serif;color:var(--mut);display:block}
+.pp input[type=number]{width:100%;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px;margin:0}
+.stp{display:flex;gap:5px;align-items:center;margin-top:4px}.stp button{min-width:34px;height:34px;padding:0 6px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 15px system-ui,sans-serif;cursor:pointer}
+.stp input{flex:1;min-width:0;text-align:center;margin:0}
+.wk{display:grid;grid-template-columns:140px 1fr;gap:20px;align-items:start}.wk .t{cursor:default}
+@media(max-width:560px){.wk{grid-template-columns:1fr}.wk .t{max-width:140px}}
+.pg .bar i.p{background:var(--sage)}
+.wk .bar i{background:var(--tc)}#wkl .wk{margin-bottom:16px}
+.dh{padding:46px 0 6px}.dh .sub{font-size:18px}.dh .eyebrow{margin-bottom:4px}
+.ovg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ovc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--sh)}.ovc.big{grid-column:span 2}
+.ovc b{display:block;font-size:clamp(30px,4vw,46px);font-weight:400;letter-spacing:-.02em;line-height:1.1}.ovc small{font:12px Jost,system-ui,sans-serif;color:var(--mut)}
+.ovc .bar{margin:10px 0 6px}.ovc .bar i{background:var(--tc)}
+.cur{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}.cur .now{margin:0}.cur .now h2{font-size:clamp(26px,3.4vw,42px)}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--sh);cursor:pointer}.mc h3{font-size:18px;line-height:1.2;margin:4px 0}.mc .bar{margin:8px 0 4px}.mc .bar i{background:var(--sage)}
+.rw{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}.rw:last-child{border:0}.muted{color:var(--mut)}
+.rb{margin:16px 0}.rb label{font:600 11px Jost,system-ui,sans-serif;color:var(--mut);display:block;margin-top:10px;text-transform:uppercase;letter-spacing:.08em}
+.rb textarea{width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:14px/1.45 Fraunces,Georgia,serif;resize:vertical;margin-top:4px}
+.sr{display:flex;align-items:center;gap:2px}.sb{border:0;background:none;font-size:28px;line-height:1;color:var(--line);cursor:pointer;padding:0 2px}.sb.on{color:var(--tc)}
+.b2{border:1px solid var(--line);background:none;color:var(--mut);border-radius:8px;font-size:11px;padding:3px 8px;margin-left:8px;cursor:pointer}
+.fv{border:0;background:none;color:var(--mut);cursor:pointer;padding:2px;margin-left:auto}.fv.on{color:var(--tc)}.fv.on path{fill:currentColor}
+.rtm{display:flex;justify-content:space-between;align-items:center;min-height:22px}.rtm span{font:600 13px Jost,system-ui,sans-serif;color:var(--tc)}.ch span:empty{display:none}
+:root{--tc:#b4694d}
+body{font-family:Fraunces,Georgia,"Times New Roman",serif}
+.sans,button,select,input{font-family:Jost,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-weight:400;letter-spacing:-.03em}h2{font-weight:400;font-size:32px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.panel h3{font:600 12px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.k b{font-weight:400;font-size:30px}#ovb,#sob,#mgb{background:var(--tc)}
+.t{container-type:inline-size;position:relative;overflow:hidden;background:var(--bg);color:var(--fg);padding:7%;border-radius:10px;aspect-ratio:2/3;justify-content:space-between;font-family:Fraunces,Georgia,serif}
+.t .art{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.t .tn{position:relative;display:flex;justify-content:space-between;align-items:center;width:100%}
+.t .tn b{font:600 max(8px,6cqw) Jost,system-ui,sans-serif;letter-spacing:.1em;opacity:.9}.t .tn svg{width:max(11px,8cqw);height:auto}
+.t .tt{position:relative;display:flex;flex-direction:column;gap:3px}.t .tt span{font-weight:600;line-height:1.06;letter-spacing:-.015em}
+.t .tt i{font:normal max(7px,4.6cqw) Jost,system-ui,sans-serif;opacity:.85;letter-spacing:.04em}
+.c .t{aspect-ratio:4/5}.c .t:hover{transform:none}
+.dm{height:4px;background:var(--line);border-radius:4px;overflow:hidden}.dm s{display:block;height:100%;background:var(--tc)}
+.cp{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}.cp .ctrl,.cp .ch,.cp .dm{display:none}.cp .c .t{aspect-ratio:1/1}
+.now{position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:18px;padding:clamp(22px,4vw,44px);margin:18px 0;box-shadow:var(--sh);cursor:pointer;min-height:230px}
+.now .art{position:absolute;right:0;top:0;height:100%;width:50%;pointer-events:none}
+.now .nb{position:relative;max-width:640px}.now h2{border:0;padding:0;font-size:clamp(30px,6vw,60px);line-height:1.02;letter-spacing:-.03em;margin:6px 0 8px}
+.now .nm{margin:14px 0 8px;font-size:14px}.now .bar{background:rgba(255,255,255,.28)}.now .bar i{background:var(--ac)}
+.mh{position:relative;overflow:hidden;background:var(--bg);color:var(--fg);border-radius:14px;padding:clamp(18px,4vw,30px);min-height:180px;margin-bottom:14px}
+.mh .art{position:absolute;right:0;top:0;height:100%;width:55%;pointer-events:none}.mhb{position:relative}.mh h2{border:0;padding:0;font-size:clamp(28px,5vw,46px);line-height:1.04;letter-spacing:-.02em;margin:6px 0}
+@media(max-width:600px){.now .art,.mh .art{opacity:.3;width:80%}}
+
+/* ===== Contemporary magazine x mid-century redesign ===== */
+:root{--bg:#F3EBDD;--card:#F8F2E6;--ink:#283746;--mut:#795B46;--sage:#547C78;--navy:#283746;--line:#DDD0B8;--tc:#C76D4B;--mu:#D5A642;--teal:#547C78;--fo:#354C43;--pb:#A9BCC0;--sh:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#24323f;--card:#2d3d4b;--ink:#F3EBDD;--mut:#C9B79B;--navy:#F3EBDD;--line:#44566a;--sh:none}}
+@keyframes fadein{from{opacity:0}}@keyframes viewin{from{opacity:0;transform:translateY(14px)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes bootout{to{opacity:0;visibility:hidden}}@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.98)}}
+body{background:var(--bg);color:var(--ink);font-family:Fraunces,Georgia,"Times New Roman",serif;animation:fadein .6s ease}
+#boot{position:fixed;inset:0;background:var(--bg);display:flex;align-items:center;justify-content:center;z-index:50;transition:opacity .5s;animation:bootout .5s 2.2s forwards}#boot.h{opacity:0;pointer-events:none}.bootsv{animation:spin 1.3s ease-in-out infinite}
+.view.on{animation:viewin .5s cubic-bezier(.2,.7,.2,1)}
+header,.dh{position:relative}.dhart{position:absolute;right:0;top:18px;width:min(44%,400px);height:auto;pointer-events:none}
+header h1,.dh h1{max-width:60%}
+h1{font-weight:800;font-size:clamp(46px,9vw,112px);line-height:.92;letter-spacing:-.045em;margin:10px 0 16px}h1 em{font-style:italic;font-weight:400;color:var(--tc)}
+.eyebrow{font:600 12px Jost,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tc)}
+.sub{font-size:clamp(16px,2vw,21px);font-style:italic;color:var(--mut);max-width:520px}
+.nav{position:sticky;top:0;z-index:15;display:flex;align-items:center;gap:4px;background:var(--bg);border-bottom:2px solid var(--ink);padding:8px 0;margin:0 0 6px;overflow-x:auto}
+.nav .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font:800 16px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;white-space:nowrap}
+.nav button{display:flex;align-items:center;gap:7px;font:600 12px Jost,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;border:0;background:none;border-radius:0;padding:10px 12px;position:relative;color:var(--ink);cursor:pointer;white-space:nowrap}
+.nav button svg{width:15px;height:15px}.nav button::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:3px;background:var(--tc);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.nav button:hover::after,.nav button.on::after{transform:scaleX(1)}.nav button.on{background:none;border-color:transparent;color:var(--tc)}
+.view{counter-reset:sec}
+section>h2{font-weight:700;font-size:clamp(30px,5.2vw,56px);letter-spacing:-.035em;line-height:1;border:0;padding:0;margin:0 0 20px;display:flex;align-items:baseline;gap:14px}
+section>h2::before{counter-increment:sec;content:counter(sec,decimal-leading-zero);font:600 13px Jost,system-ui,sans-serif;letter-spacing:.18em;color:var(--tc);border:1.5px solid var(--tc);border-radius:99px;padding:3px 9px;transform:translateY(-.9em)}
+section>h2::after{content:"";flex:1;height:2px;background:var(--ink);opacity:.18}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:0 32px 0 0;box-shadow:none}
+.k{background:transparent;border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;padding:12px 0 6px;position:relative}
+.k b{display:block;font:800 clamp(34px,4.6vw,58px)/1 Fraunces,Georgia,serif;letter-spacing:-.04em}
+.k small{font:600 11px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.k::after{content:"";position:absolute;right:0;top:14px;width:16px;height:16px;border-radius:50%;background:var(--mu)}
+.kp .k:nth-child(4n+2)::after{background:var(--tc);height:8px;border-radius:16px 16px 0 0;top:22px}.kp .k:nth-child(4n+3)::after{background:var(--teal);border-radius:0}.kp .k:nth-child(4n)::after{background:var(--fo);border-radius:0 16px 0 0}
+.kp{gap:20px 28px}
+.ovg{grid-template-columns:repeat(6,1fr);gap:10px}
+.ovc{border:0;border-radius:0;box-shadow:none;padding:20px;min-height:132px;position:relative;overflow:hidden;background:var(--teal);color:#F3EBDD;grid-column:span 1}
+.ovc>*{position:relative;z-index:1}.ovc::after{content:"";position:absolute;right:-20px;bottom:-20px;width:74px;height:74px;border-radius:50%;background:rgba(243,235,221,.16)}
+.ovc b{font:800 clamp(30px,4vw,54px)/1 Fraunces,Georgia,serif;letter-spacing:-.04em}.ovc small{font:600 11px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;opacity:.85}
+.ovc.big{grid-column:span 3;grid-row:span 2;background:#283746;padding:28px}.ovc.big b{font-size:clamp(60px,9vw,128px);letter-spacing:-.06em}
+.ovc.big::after{width:210px;height:105px;right:0;bottom:0;border-radius:210px 210px 0 0;background:var(--mu)}.ovc.big .bar{background:rgba(243,235,221,.25)}.ovc.big .bar i{background:var(--mu)}
+.ovc:nth-child(2){background:var(--pb);color:#283746}.ovc:nth-child(4){background:var(--tc)}.ovc:nth-child(5){background:var(--mu);color:#283746}.ovc:nth-child(6){background:var(--fo)}.ovc:nth-child(7){background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ovc:nth-child(5)::after,.ovc:nth-child(2)::after{background:rgba(40,55,70,.12)}
+.now{border-radius:0 140px 0 0;box-shadow:none;min-height:300px;padding:clamp(26px,4vw,52px)}.now h2{font-weight:800;letter-spacing:-.04em;line-height:.95}.now .bar{height:10px}
+.mc{border-radius:0 24px 0 0;box-shadow:none;border:1.5px solid var(--ink);transition:transform .3s}.mc:hover{transform:translateY(-4px)}.mc .bar i{background:var(--tc)}
+.grid>.mc:nth-child(3n+2){background:var(--fo);color:#F3EBDD;border-color:var(--fo)}.grid>.mc:nth-child(3n+2) .by{color:#d8cdb8}.grid>.mc:nth-child(3n+2) .bar{background:rgba(243,235,221,.25)}
+.grid>.mc:nth-child(3n){background:var(--mu);border-color:var(--mu);color:#283746}.grid>.mc:nth-child(3n) .by{color:#283746}.grid>.mc:nth-child(3n) .bar i{background:#283746}
+.rw{border-bottom:1.5px solid var(--ink)}.rw b{font-size:18px}
+.c{background:transparent;border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none;padding:12px 0 0;position:relative}
+.t{box-shadow:none;transition:transform .35s cubic-bezier(.2,.7,.2,1)}.c:hover .t{transform:translateY(-5px) rotate(-.6deg)}
+.c:nth-child(4n+1) .t,.hero .t:nth-child(4n+1){border-radius:50% 50% 4px 4px/34% 34% 4px 4px;padding-top:15%}
+.c:nth-child(4n+2) .t,.hero .t:nth-child(4n+2){border-radius:0 38% 0 0}.c:nth-child(4n+3) .t,.hero .t:nth-child(4n+3){border-radius:0}.c:nth-child(4n) .t,.hero .t:nth-child(4n){border-radius:4px 4px 38% 0}
+.ch span{border-radius:0;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 10px Jost,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px}.ch .g{background:var(--teal);border-color:var(--teal);color:#F3EBDD}
+.bar{height:10px;border-radius:0;background:rgba(40,55,70,.14)}.bar i{border-radius:0;background:var(--teal);transition:width .6s cubic-bezier(.2,.7,.2,1)}.pr .bar i{background:var(--tc)}
+.cg .panel:nth-child(3) .bar i{background:var(--tc)}.pg .bar i{background:var(--fo)}.pg .bar i.p{background:var(--tc)}
+.ctl input,.ctl select,.pp input[type=number],.pr select{border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-family:Jost,system-ui,sans-serif}
+.rb textarea{border:1.5px solid var(--ink);border-radius:0 12px 0 0;background:var(--card);color:var(--ink)}
+button.b{background:var(--ink);color:var(--bg);border-radius:0 18px 0 0;font:600 12px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:11px 16px;transition:background .25s,transform .25s}button.b:hover{background:var(--tc);transform:translateY(-2px)}
+.stp button{border:1.5px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);transition:background .2s}.stp button:hover{background:var(--mu)}
+.b2{border-radius:0;border-color:var(--ink);color:var(--ink)}.sb{color:#d9cdb5}.sb.on{color:var(--tc)}
+#m{background:rgba(40,55,70,.62)}#mb{border:2px solid var(--ink);border-radius:0 60px 0 0;background:var(--bg);animation:pop .35s ease}
+.mh{border-radius:0 60px 0 0;min-height:240px}.mh h2{font-weight:800;letter-spacing:-.04em;line-height:.95}#mb dl{grid-template-columns:150px 1fr;border-top:3px solid var(--ink);padding-top:12px}
+#weekly{background:var(--card);border-top:10px solid var(--mu);border-bottom:10px solid var(--teal);padding:clamp(18px,3vw,38px) clamp(16px,3vw,36px);margin:56px 0}
+.wkeye{font:600 12px Jost,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin-bottom:6px}#weekly>h2::before{border-color:var(--teal);color:var(--teal)}
+#wkl .wk{grid-template-columns:210px 1fr;border:0;border-left:6px solid var(--teal);border-radius:0;background:transparent;box-shadow:none;padding:6px 0 6px 24px;gap:28px}#wkl .wk:nth-child(2){border-left-color:var(--mu)}#wkl .wk:nth-child(3){border-left-color:var(--fo)}
+#wkl .t{aspect-ratio:1/1;border-radius:0;border:2px solid var(--ink)}#wkl .wk h3{font:800 clamp(26px,3.6vw,40px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;text-transform:none;color:var(--ink);margin:0}
+.empty{border:1.5px dashed var(--mut);padding:22px 24px 22px 76px;position:relative;font-style:italic;border-radius:0 20px 0 0}
+.empty::before,.empty::after{content:"";position:absolute;left:24px;top:50%;width:30px;height:15px}.empty::before{margin-top:-15px;background:var(--mu);border-radius:30px 30px 0 0}.empty::after{background:var(--tc);border-radius:0 0 30px 30px}
+@media(max-width:700px){.dhart{position:static;display:block;margin:0 0 6px auto;width:68%}header h1,.dh h1{max-width:none}.ovg{grid-template-columns:repeat(2,1fr)}.ovc.big{grid-column:span 2;grid-row:auto}.now{border-radius:0 70px 0 0}.nav .brand b{display:none}#wkl .wk{grid-template-columns:1fr;padding-left:16px}#wkl .t{max-width:200px}#mb dl{grid-template-columns:110px 1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* knowledge universe */
+.uhead .kp{margin-top:22px}
+.uctl{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-bottom:12px}.uctl select{padding:9px 6px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font-size:14px;min-width:150px}
+.usw{position:relative;flex:1 1 240px}.usw input{width:100%;padding:9px 4px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font-size:15px}
+.usr{position:absolute;left:0;right:0;top:100%;z-index:5;background:var(--card);border:1.5px solid var(--ink);border-top:0}.usr:empty{display:none}
+.usr button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:9px 12px;font-size:14px;cursor:pointer}.usr button:hover{background:var(--mu)}.usr small{color:var(--mut);margin-left:auto}
+.usr i,.chip i,.sj i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.utog{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:5px 11px;font:600 11px Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;opacity:.45;transition:opacity .2s,background .2s}.chip.on{opacity:1;background:var(--card)}.chip:hover{background:var(--mu)}
+.uwrap{display:grid;grid-template-columns:1fr 360px;gap:16px;align-items:start}
+.ugraph{position:relative;height:clamp(440px,72vh,700px);border:1.5px solid var(--ink);border-radius:0 40px 0 0;overflow:hidden;touch-action:none;cursor:grab;background:var(--card) radial-gradient(var(--line) 1px,transparent 1.2px) 0 0/22px 22px}
+.ugraph svg{display:block}.uzoom{position:absolute;right:12px;top:12px;display:flex;flex-direction:column;gap:6px}.uzoom button{width:36px;height:36px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-size:18px;cursor:pointer}.uzoom button:hover{background:var(--mu)}
+.uhint{position:absolute;left:14px;bottom:10px;font-size:11px;color:var(--mut);letter-spacing:.04em;pointer-events:none}
+.un{cursor:pointer;transition:opacity .25s}.un text{font:600 11px Jost,system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:3px}.un.subject text{font:800 13px Fraunces,Georgia,serif}
+.un.dim,.ue.dim{opacity:.1}.un.hide,.ue.hide{display:none}.un.sel circle,.un.sel rect,.un.sel path{stroke:var(--tc);stroke-width:3}.un.hit text{fill:var(--tc)}.un.hit circle,.un.hit rect,.un.hit path{stroke:var(--tc);stroke-width:3}
+.ue .eh{stroke:transparent;stroke-width:12;cursor:pointer}.ue.sel .el{stroke-width:4!important;opacity:1!important}.ue{transition:opacity .25s}
+.upanel{padding:20px;max-height:clamp(440px,72vh,700px);overflow:auto}.upanel .pt{font:800 28px/1.05 Fraunces,Georgia,serif;letter-spacing:-.03em;text-transform:none;color:var(--ink);margin:6px 0 10px}.upanel h4{font:600 11px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tc);margin:16px 0 4px}.upanel p{margin:0 0 6px;font-size:15px}
+.sm{font:13px/1.45 Jost,system-ui,sans-serif;color:var(--mut)}.chs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chs button,.rl button,.sj{border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:600 12px Jost,system-ui,sans-serif;padding:3px 9px;cursor:pointer;display:inline-flex;align-items:center}.chs button:hover,.rl button:hover{background:var(--mu)}.sj{cursor:default;border-color:var(--teal);color:var(--teal)}
+.rl{margin:8px 0}.rt{font:600 10px Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--c);padding:2px 7px;margin:0 4px}
+.ev{font:600 10px Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;display:inline-block}.ev.d{background:var(--fo);color:#F3EBDD}.ev.t{border:1.5px dashed var(--ink);color:var(--ink)}
+.upanel a{color:var(--tc)}#udisc .mc{cursor:pointer}
+@media(max-width:900px){.uwrap{grid-template-columns:1fr}.upanel{max-height:none}}
+/* roomier reading tracker */
+.c{gap:14px}
+.pr{margin-top:6px;padding-top:14px;border-top:1px solid var(--line)}
+.pr .bar{height:12px}
+.pr #pl0,.pr [id^="pl"],.pr #mpl{margin:10px 0 4px!important;line-height:1.5}
+.pp{gap:16px;margin-top:16px}
+.pp label{margin-bottom:6px;letter-spacing:.08em}
+.stp{gap:7px;margin-top:6px}
+.stp button{min-width:40px;height:40px}
+.stp input{height:40px}
+.pp input[type=number]{padding:10px 6px}
+.pr select{margin-top:16px;padding:10px 4px}
+.pr .ctrl>p{margin:16px 0 2px!important}
+#mb .pr{margin:18px 0 8px;padding-top:18px}
+#wkl .wk>div>.bar{margin-top:16px!important}
+#wkl [id^="wx"]{margin:10px 0 4px!important}
+#wkl .pp{margin-top:18px}
+#wkl .wk .kp{margin-top:20px}
+#wkl .wk p:has(.b){margin:18px 0 6px}
+.rb{margin:22px 0}
+.cmp{width:100%;border-collapse:collapse;font:14px Jost,system-ui,sans-serif;margin-top:8px}.cmp th{text-align:left;font:600 11px Jost,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:8px 12px 8px 0;border-bottom:2px solid var(--ink);white-space:nowrap}.cmp td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);white-space:nowrap}.cmp tr.nw td:first-child{border-left:4px solid var(--tc);padding-left:8px;font-weight:600}
+
+/* ===== mobile app experience, touch targets, sync UI ===== */
+body{overflow-x:clip}
+.cur{grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr))}
+.toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);font:600 13px Jost,system-ui,sans-serif;padding:11px 18px;z-index:60;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;max-width:calc(100vw - 32px);text-align:center}.toast.on{opacity:1;transform:translate(-50%,0)}
+.offb{position:fixed;top:0;left:0;right:0;z-index:70;background:var(--mu);color:#283746;font:600 12px Jost,system-ui,sans-serif;letter-spacing:.06em;text-align:center;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;transform:translateY(-110%);transition:transform .3s}.offb.on{transform:none}
+.sdlg{position:fixed;inset:0;background:rgba(40,55,70,.62);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}.sdlg.on{display:flex}.sbox{background:var(--bg);border:2px solid var(--ink);border-radius:0 40px 0 0;max-width:480px;width:100%;padding:24px}.sbox h3{font:800 26px/1.05 Fraunces,Georgia,serif;text-transform:none;letter-spacing:-.03em;color:var(--ink);margin:6px 0 10px}
+#syncp{padding:22px}#syncp h4{font:600 11px Jost,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--tc);margin:20px 0 6px}.syncs{font:600 14px Jost,system-ui,sans-serif;margin-bottom:12px}
+#syncp label{font:600 11px Jost,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);display:block;margin-top:10px}#syncp input[type=email],#syncp input[type=password]{width:100%;padding:10px 4px;border:0;border-bottom:2px solid var(--ink);background:transparent;color:var(--ink);font-size:16px}
+#syncp textarea{width:100%;margin:10px 0;padding:8px 10px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font:12px/1.4 ui-monospace,Menlo,monospace}
+@media(pointer:coarse){.stp button{min-width:44px;height:44px}.stp input{height:44px;font-size:16px}.pp input[type=number],.ctl input,.ctl select,.pr select,.rb textarea,#usq{font-size:16px}button.b{min-height:44px}.chip{min-height:38px}.sb{font-size:34px;padding:2px 4px}.fv{padding:10px}.b2{padding:9px 12px}.usr button{padding:13px 12px}.uzoom button{width:44px;height:44px}}
+@media(max-width:700px){
+.nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;justify-content:space-around;gap:0;padding:4px 2px calc(4px + env(safe-area-inset-bottom));border-top:2px solid var(--ink);border-bottom:0;margin:0;overflow:visible;box-shadow:0 -8px 24px rgba(40,55,70,.08)}
+.nav .brand{display:none}.nav button{flex:1;flex-direction:column;gap:3px;padding:7px 2px;font-size:10px;letter-spacing:.08em;min-height:52px;justify-content:center}.nav button svg{width:22px;height:22px}.nav button::after{left:30%;right:30%;bottom:0}
+body{padding-bottom:88px}.toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+.kp{grid-template-columns:repeat(2,1fr);gap:16px 18px}.k b{font-size:clamp(28px,9vw,40px)}
+section>h2{font-size:clamp(28px,8vw,40px)}#pbb .r{grid-template-columns:112px 1fr 66px!important}
+.ugraph{height:64vh;min-height:360px}.uhint{display:none}.uctl select{flex:1 1 100%}.uctl .b{flex:1 1 40%}.upanel{padding:16px}
+.c .t{aspect-ratio:1/1}.hero{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}.panel{border-radius:0 22px 0 0}.ovc{padding:16px;min-height:112px}#weekly{padding:18px 14px}.cmp th,.cmp td{padding-right:10px}
+.mc{padding:14px}.rw{grid-template-columns:1fr}.rw .sans[style*="right"]{text-align:left!important}
+#mb{padding:16px;max-height:92vh;border-radius:0 36px 0 0}.mh{min-height:190px;border-radius:0 36px 0 0}
+}
+@media(max-width:380px){.kp{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.cp{grid-template-columns:repeat(2,1fr)}}
+</style></head><body>
+<div id="boot" aria-hidden="true"><svg class="bootsv" viewBox="0 0 60 60" width="64" height="64"><path d="M8 30a22 22 0 0 1 44 0z" fill="#D5A642"/><path d="M8 30a22 22 0 0 0 44 0z" fill="#C76D4B"/></svg></div>
+<div class="w">
+<header><svg class="dhart" viewBox="0 0 330 230" aria-hidden="true"><circle cx="210" cy="96" r="86" fill="#D5A642"/><path d="M304.0 96.0L332.0 96.0" stroke="#283746" stroke-width="2"/><path d="M291.4 143.0L307.0 152.0" stroke="#283746" stroke-width="2"/><path d="M257.0 177.4L271.0 201.7" stroke="#283746" stroke-width="2"/><path d="M210.0 190.0L210.0 208.0" stroke="#283746" stroke-width="2"/><path d="M163.0 177.4L149.0 201.7" stroke="#283746" stroke-width="2"/><path d="M128.6 143.0L113.0 152.0" stroke="#283746" stroke-width="2"/><path d="M116.0 96.0L88.0 96.0" stroke="#283746" stroke-width="2"/><path d="M128.6 49.0L113.0 40.0" stroke="#283746" stroke-width="2"/><path d="M163.0 14.6L149.0 -9.7" stroke="#283746" stroke-width="2"/><path d="M210.0 2.0L210.0 -16.0" stroke="#283746" stroke-width="2"/><path d="M257.0 14.6L271.0 -9.7" stroke="#283746" stroke-width="2"/><path d="M291.4 49.0L307.0 40.0" stroke="#283746" stroke-width="2"/><path d="M30 230V126a62 62 0 0 1 124 0v104z" fill="#547C78"/><path d="M62 230V130a30 30 0 0 1 60 0v100z" fill="#F3EBDD"/><circle cx="92" cy="126" r="15" fill="#C76D4B"/><path d="M190 230a60 60 0 0 1 120 0z" fill="#354C43"/></svg><div class="eyebrow">A personal reading journal · 30 books</div><h1>My Reading Collection</h1><p class="sub">A literary magazine, a reading journal and a book database in one place — from The Mysterious Benedict Society to The Count of Monte Cristo, in my reading order.</p></header>
+<div class="nav" id="nav"><span class="brand"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M3 14a9 9 0 0 1 18 0z" fill="#D5A642"/><path d="M3 14a9 9 0 0 0 18 0z" fill="#C76D4B"/></svg><b>Reading Collection</b></span><button class="on" data-v="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Dashboard</button><button data-v="lib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 6l4 1-3 13-4-1z"/></svg>Library</button><button data-v="uni"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="8" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7l8 1M7 8l4 8M17 10l-4 6"/></svg>Universe</button><button data-v="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/></svg>Statistics</button></div>
+<div class="view on" id="v-dash">
+<section class="dh"><svg class="dhart" viewBox="0 0 330 230" aria-hidden="true"><circle cx="210" cy="96" r="86" fill="#D5A642"/><path d="M304.0 96.0L332.0 96.0" stroke="#283746" stroke-width="2"/><path d="M291.4 143.0L307.0 152.0" stroke="#283746" stroke-width="2"/><path d="M257.0 177.4L271.0 201.7" stroke="#283746" stroke-width="2"/><path d="M210.0 190.0L210.0 208.0" stroke="#283746" stroke-width="2"/><path d="M163.0 177.4L149.0 201.7" stroke="#283746" stroke-width="2"/><path d="M128.6 143.0L113.0 152.0" stroke="#283746" stroke-width="2"/><path d="M116.0 96.0L88.0 96.0" stroke="#283746" stroke-width="2"/><path d="M128.6 49.0L113.0 40.0" stroke="#283746" stroke-width="2"/><path d="M163.0 14.6L149.0 -9.7" stroke="#283746" stroke-width="2"/><path d="M210.0 2.0L210.0 -16.0" stroke="#283746" stroke-width="2"/><path d="M257.0 14.6L271.0 -9.7" stroke="#283746" stroke-width="2"/><path d="M291.4 49.0L307.0 40.0" stroke="#283746" stroke-width="2"/><path d="M30 230V126a62 62 0 0 1 124 0v104z" fill="#547C78"/><path d="M62 230V130a30 30 0 0 1 60 0v100z" fill="#F3EBDD"/><circle cx="92" cy="126" r="15" fill="#C76D4B"/><path d="M190 230a60 60 0 0 1 120 0z" fill="#354C43"/></svg><div class="eyebrow" id="dd"></div><h1>Your Reading <em>Space</em></h1><p class="sub">Every page is a step towards new ideas.</p></section>
+<section><div class="ovg" id="dov"></div></section>
+<section><h2>Currently reading</h2><div id="dcur"></div></section>
+<section><h2>Continue reading</h2><div class="grid" id="dcont"></div></section>
+<section><h2>Recently updated</h2><div class="panel" id="drec"></div></section>
+<section><h2>Quick statistics</h2><div class="kp" id="dq"></div></section>
+<section><h2>Favourites</h2><div class="grid" id="dfav"></div></section>
+<section id="datasec"><h2>Data &amp; sync</h2><div class="panel" id="syncp"></div></section>
+</div>
+<div class="view" id="v-uni">
+<section class="uhead"><div class="eyebrow">Knowledge network</div><h1 style="max-width:none;font-size:clamp(40px,7vw,92px)">Personal Knowledge <em>Universe</em></h1>
+<p class="sub">Concepts, theories and ideas drawn from all 30 books and connected across them. Every link says why it exists and how well it is supported.</p>
+<div class="kp" id="ukp"></div></section>
+<section><h2>The network</h2>
+<div class="uctl"><div class="usw"><input id="usq" placeholder="Search concepts, subjects, books…" autocomplete="off"><div class="usr" id="usr"></div></div><select id="ubk"></select><select id="usj"></select><button class="b" id="ureset">Reset</button><button class="b" id="uregen">Regenerate network</button></div>
+<div class="utog" id="utog"></div>
+<div class="uwrap"><div class="ugraph" id="ugraph"><svg id="usvg" width="100%" height="100%" role="img" aria-label="Knowledge network"></svg><div class="uzoom"><button id="uzin" aria-label="Zoom in">+</button><button id="uzout" aria-label="Zoom out">−</button><button id="ufit" aria-label="Fit to view">⟲</button></div><div class="uhint sans">Drag to pan · scroll or pinch to zoom · drag nodes · click a node or a line</div></div><aside class="upanel panel" id="upanel"></aside></div>
+<div class="utog" id="uleg"></div></section>
+<section><h2>Cross-book discoveries</h2><div class="grid" id="udisc"></div></section>
+<section><h2>How this was generated</h2><div class="panel sans" id="umeth" style="padding:22px;font-size:14px"></div></section>
+</div>
+<div class="view" id="v-lib">
+<div id="now"></div>
+<div class="hero" id="hero"></div>
+<p class="note">Cover images are not included in this version; each book has a typographic tile instead. Page counts, CEFR levels and difficulty scores are estimates (see Method &amp; sources).</p>
+<div class="kp" id="kp"></div>
+<div class="panel"><h3>Collection progress</h3><div class="bar ov"><i id="ovb" style="width:0"></i></div><div class="sans" style="font-size:13px;margin-top:6px;color:var(--mut)" id="ovt"></div></div>
+
+
+
+<section><h2>The catalogue</h2>
+<div class="ctl"><input id="q" placeholder="Search title, author, genre or theme…"><select id="fg"></select><select id="fl"></select><select id="fn"><option value="">Any length</option><option value="s">Short (&lt;250 pages)</option><option value="m">Medium (250–450)</option><option value="l">Long (&gt;450)</option></select><select id="fa"><option value="">Any award status</option><option value="W">Award winners</option><option value="any">Any award or honour</option><option value="none">No award identified</option></select><select id="so"><option value="o">Reading order</option><option value="pd">Pages (high to low)</option><option value="pa">Pages (low to high)</option><option value="dd">English difficulty (hardest)</option><option value="da">English difficulty (easiest)</option><option value="td">Reading time (longest)</option><option value="ta">Reading time (shortest)</option></select></div>
+<p><button class="b" id="cv">Switch to compact view</button></p><div class="grid" id="grid"></div></section>
+
+<section id="weekly"><div class="wkeye">A shelf on learning, thinking and growth</div><h2>Weekly Reading</h2>
+<p class="sans" style="font-size:14px;color:var(--mut);max-width:680px">A shelf of three books about learning, studying and improving how you think. Kept apart from the 27-book reading list, but counted in the collection-wide totals. Cover images are not included.</p>
+<div id="wkl"></div></section>
+<section><h2>Which book for what?</h2><div class="rec" id="rec"></div></section>
+
+<section><h2>Method &amp; sources</h2><div class="panel sans" style="font-size:14px;color:var(--mut)">
+<p><b>Page counts</b> are approximate figures for a typical trade edition (publisher noted on each card); other editions differ. <b>Reading time</b> is pages ÷ your speed (15, 17.5 or 20 pages/day), rounded up to whole days. <b>CEFR levels and the difficulty score (1–10)</b> are my own estimates from vocabulary, grammar, style and complexity — not official certifications.</p>
+<p><b>Awards</b> are labelled Won, Shortlisted or Honour. <b>Sales</b> are only shown where a commonly cited figure exists and are labelled book, series or author level; otherwise “Not publicly disclosed”. These were compiled without checking each publisher’s page, so please verify before relying on them. Each card links to its Wikipedia article and an Open Library search as starting points for checking.</p></div></section>
+</div>
+<div class="view" id="v-stats">
+<section><h2>Statistics</h2><p class="sub sans" style="font-size:14px">All 30 books: the 27 main books plus the 3 Weekly Reading books (Mind Gym, A Mind for Numbers, Learning How to Learn), all counted in every total here.</p>
+<div class="kp" id="skp"></div>
+<div class="panel"><h3>Collection progress</h3><div class="bar ov"><i id="sob" style="width:0"></i></div><div class="sans" style="font-size:13px;margin-top:6px;color:var(--mut)" id="sot"></div></div></section>
+<section><h2>Charts</h2><div class="cg" id="charts"></div></section>
+<section><h2>Reading time to finish</h2><div class="kp" id="est"></div><div id="est2"></div></section>
+<section><h2>Progress by book</h2><div class="panel pg" id="pbb"></div></section>
+<section><h2>Ratings overview</h2><div class="kp" id="rk"></div><div class="cg"><div class="panel"><h3>Rating distribution</h3><div id="rdist"></div></div><div class="panel"><h3>Highest-rated books</h3><div id="rtop"></div></div></div></section>
+</div>
+<div id="m"><div id="mb"></div></div>
+<div id="offb" class="offb" role="status">You are offline. Tracking still works and syncs when you reconnect.</div><div id="toast" class="toast" role="status"></div><div id="sdlg" class="sdlg" role="dialog" aria-modal="true"></div>
+<script>
+const B=[
+["The Mysterious Benedict Society","Trenton Lee Stewart",485,"Little, Brown paperback","B1",4,"Mystery & Adventure","Friendship, intelligence, teamwork, resisting manipulation","","None identified","","","The_Mysterious_Benedict_Society","Four gifted children go undercover at a strange school to uncover a plot. Puzzles, riddles and warm humour."],
+["Nevermoor: The Trials of Morrigan Crow","Jessica Townsend",512,"Orion/Little, Brown edition","B1",4,"Fantasy","Belonging, fate, courage, found family","","None identified","","","Nevermoor:_The_Trials_of_Morrigan_Crow","A cursed girl is rescued into a magical city and must pass four trials to stay."],
+["The Wee Free Men","Terry Pratchett",352,"Corgi/Doubleday edition","B2",6,"Fantasy","Growing up, responsibility, folklore, witchcraft","W","Locus Award, Best Young Adult Book (2004)","Pratchett overall: 100+ million books (commonly cited)","author","The_Wee_Free_Men","A young witch-in-training faces the Queen of Faeries with the help of tiny, fierce Nac Mac Feegle."],
+["The Hitchhiker’s Guide to the Galaxy","Douglas Adams",224,"Pan paperback","B2",6,"Science Fiction","Absurdity, bureaucracy, the meaning of life","","None identified","Series: 15+ million (commonly cited)","series","The_Hitchhiker's_Guide_to_the_Galaxy_(novel)","Earth is demolished for a bypass; Arthur Dent hitches a ride across space. Dry British comedy."],
+["The Outsiders","S. E. Hinton",192,"Speak/Penguin paperback","B1",3,"Contemporary","Class divides, loyalty, identity, violence","H","Honour: named to TIME’s 100 Best YA Books list","14+ million (commonly cited)","book","The_Outsiders_(novel)","Greasers versus Socs in 1960s Oklahoma, told by fourteen-year-old Ponyboy."],
+["The Curious Incident of the Dog in the Night-Time","Mark Haddon",240,"Vintage paperback","B1",4,"Contemporary","Neurodiversity, family, truth, logic","W","Won: Whitbread Book of the Year (2003); Guardian Children’s Fiction Prize (2003); Commonwealth Writers’ Prize, Best First Book (2004)","10+ million (commonly cited)","book","The_Curious_Incident_of_the_Dog_in_the_Night-Time","Christopher investigates a neighbour’s dead dog. Short chapters, maths and a distinctive voice."],
+["The Giver","Lois Lowry",240,"Ember paperback","B1",4,"Dystopian","Memory, freedom, conformity, emotion","W","Newbery Medal (1994)","10+ million (commonly cited)","book","The_Giver","In a seemingly perfect community, Jonas receives memories of a world without “Sameness”."],
+["The Girl Who Drank the Moon","Kelly Barnhill",386,"Algonquin Young Readers edition","B1",5,"Fantasy","Love, sorrow, magic, propaganda","W","Newbery Medal (2017)","","","The_Girl_Who_Drank_the_Moon","A baby is accidentally fed moonlight and raised by a witch, a bog monster and a tiny dragon."],
+["Animal Farm","George Orwell",112,"Penguin paperback","B2",5,"Classic","Power, propaganda, revolution, corruption","W","Retro Hugo Award, Best Novella (1946 awards, presented 1996)","","","Animal_Farm","The animals overthrow their farmer, only for a new elite to take over. A short political fable."],
+["Fahrenheit 451","Ray Bradbury",249,"Simon & Schuster paperback","B2",6,"Dystopian","Censorship, knowledge, technology, individuality","W","Retro Hugo Award, Best Novel (1954 awards, presented 2004); Prometheus Hall of Fame (1984)","","","Fahrenheit_451","A fireman who burns books begins to question his job. Poetic, dense, metaphor-rich prose."],
+["The Hobbit","J. R. R. Tolkien",310,"HarperCollins paperback","B2",6,"Fantasy","Courage, greed, home, unexpected heroism","W","New York Herald Tribune Children’s Spring Book Festival prize (1938)","100+ million (commonly cited)","book","The_Hobbit","Bilbo Baggins joins thirteen dwarves on a quest for dragon-guarded treasure."],
+["Impossible Creatures","Katherine Rundell",384,"Knopf/Faber edition","B1",5,"Fantasy","Nature, wonder, responsibility, mythical beasts","","None identified","","","Impossible_Creatures","Two children enter an archipelago where mythical creatures still live, and where they are in danger."],
+["The Last Cuentista","Donna Barba Higuera",320,"Levine Querido edition","B1",4,"Dystopian","Storytelling, memory, culture, survival","W","Newbery Medal (2022)","","","The_Last_Cuentista","Petra, a storyteller, carries Earth’s stories on a generation ship fleeing a dying planet."],
+["The Amulet of Samarkand","Jonathan Stroud",464,"Miramax/Disney Hyperion paperback","B2",6,"Fantasy","Power, class, ambition, loyalty","","None identified","","","The_Amulet_of_Samarkand","A young magician summons the sarcastic djinni Bartimaeus. Footnotes and comic narration."],
+["Northern Lights","Philip Pullman",399,"Scholastic UK paperback","B2",7,"Fantasy","Free will, authority, science vs. dogma, childhood","W","Carnegie Medal (1995); Guardian Children’s Fiction Prize (1996)","His Dark Materials series: 15+ million (commonly cited)","series","Northern_Lights_(novel)","Lyra leaves Oxford for the Arctic to rescue kidnapped children. Philosophical and challenging."],
+["The Hunger Games","Suzanne Collins",374,"Scholastic hardcover","B1",4,"Dystopian","Survival, media, inequality, sacrifice","H","Honour: multiple state reader’s-choice awards and library notable-book listings","Trilogy: 100+ million (publisher cited)","series","The_Hunger_Games","Katniss volunteers for a televised fight to the death. Fast first-person present tense."],
+["Six of Crows","Leigh Bardugo",465,"Henry Holt hardcover","B2",6,"Fantasy","Crime, trauma, loyalty, ambition","","None identified","","","Six_of_Crows","A crew of outcasts attempts an impossible heist in a fantasy city. Multiple viewpoints."],
+["Scythe","Neal Shusterman",435,"Simon & Schuster hardcover","B2",5,"Dystopian","Mortality, ethics, power, technology","H","Printz Honor (2017)","","","Scythe_(novel)","In a world without death, trained “scythes” must kill. Two apprentices face a moral test."],
+["The Martian","Andy Weir",369,"Crown paperback","B2",7,"Science Fiction","Problem-solving, engineering, resilience, humour","W","Goodreads Choice Award, Best Science Fiction (2014)","","","The_Martian_(Weir_novel)","An astronaut stranded on Mars science-fights to survive. Technical vocabulary and strong language."],
+["Project Hail Mary","Andy Weir",476,"Ballantine paperback","B2",7,"Science Fiction","Science, cooperation, first contact, sacrifice","W","Won: Goodreads Choice Award, Best Science Fiction (2021). Hugo Award finalist, Best Novel (2022)","","","Project_Hail_Mary","A teacher wakes alone on a starship with no memory and the fate of Earth to solve."],
+["The Boy Who Harnessed the Wind (Young Readers Edition)","William Kamkwamba and Bryan Mealer",304,"Puffin/Dial Young Readers edition","B1",4,"Non-fiction","Ingenuity, hunger, education, perseverance","","None identified","","","The_Boy_Who_Harnessed_the_Wind","A Malawian teenager builds a windmill from scrap to bring power and water to his village."],
+["The Inquisitor’s Tale","Adam Gidwitz",384,"Dutton hardcover","B2",6,"Historical","Faith, prejudice, friendship, storytelling","H","Newbery Honor (2017)","","","The_Inquisitor's_Tale","Three children and a holy greyhound flee across medieval France. Told as tales in an inn."],
+["A Monster Calls","Patrick Ness",215,"Walker Books edition (illustrated)","B1",4,"Fantasy","Grief, truth, anger, acceptance","W","Carnegie Medal (2012); Kate Greenaway Medal for illustrator Jim Kay (2012)","","","A_Monster_Calls_(novel)","A boy is visited nightly by a yew-tree monster as his mother grows ill. Short and emotional."],
+["The Book Thief","Markus Zusak",552,"Knopf paperback","B2",7,"Historical","War, words, loss, humanity","H","Printz Honor (2007)","16+ million (commonly cited)","book","The_Book_Thief","Narrated by Death in Nazi Germany; Liesel steals books and shares them. Poetic style."],
+["The Name of the Wind","Patrick Rothfuss",662,"DAW paperback","C1",8,"Fantasy","Storytelling, music, learning, legend vs. truth","W","Quill Award, SF/Fantasy/Horror (2007)","Kingkiller series: 10+ million (commonly cited)","series","The_Name_of_the_Wind","Kvothe tells the true story of his life. Rich, lyrical prose and a slow, deliberate pace."],
+["The Once and Future King","T. H. White",677,"Ace paperback","C1",9,"Fantasy","Power, justice, war, human nature","","None identified","","","The_Once_and_Future_King","A retelling of Arthur’s life, from boyhood to ruin. Witty, philosophical, archaic in places."],
+["The Count of Monte Cristo","Alexandre Dumas",1276,"Penguin Classics (Buss translation), unabridged","C1",9,"Classic","Revenge, justice, hope, transformation","","None identified (pre-modern awards era)","","","The_Count_of_Monte_Cristo","Edmond Dantès, wrongly imprisoned, escapes to plot elaborate revenge. A very long 19th-century epic."]];
+const CF=["A1","A2","B1","B2","C1","C2"],COL=["#1c2a44","#4a6384","#6f8f72","#8a7a5c","#3f5a7a","#7b8fa8"];
+const D=B.map((r,i)=>({i,t:r[0],a:r[1],p:r[2],ed:r[3],lv:r[4],df:r[5],g:r[6],th:r[7],at:r[8],aw:r[9],sa:r[10],sc:r[11],wk:r[12],ds:r[13],c:COL[i%6]}));
+const $=s=>document.querySelector(s),sum=a=>a.reduce((x,y)=>x+y,0);
+const cnt=f=>D.filter(f).length,nW=cnt(d=>d.at==="W"),nA=cnt(d=>d.at),nU=cnt(d=>!d.sa);
+const kc=a=>a.map(k=>`<div class="k"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
+let st={},MG={t:208,r:0,last:null,prev:null},WX=[{t:336,r:0,last:null,prev:null},{t:256,r:0,last:null,prev:null}],XR={},UP={},BL={},KN=null;
+try{const raw=localStorage.getItem("rc2");if(raw){const o=JSON.parse(raw);st=o.b||{};MG=Object.assign(MG,o.mg||{});if(Array.isArray(o.wx))o.wx.forEach((w,i)=>{if(WX[i])Object.assign(WX[i],w)});XR=o.x||{};UP=o.up||{};BL=o.bl||{};KN=o.kn||null}else{const old=JSON.parse(localStorage.getItem("rc1")||"{}");for(const i in old){if(D[i]){const q=old[i].p||0;st[i]={r:Math.round(D[i].p*q/100)};if(!q&&old[i].s==="Currently reading")st[i].s="r"}}}}catch(e){}
+const save=()=>{try{localStorage.setItem("rc2",JSON.stringify({b:st,mg:MG,wx:WX,x:XR,up:UP,bl:BL,kn:KN}))}catch(e){}if(window.RCS)window.RCS.touch()};
+const WS=[MG,...WX];
+const WB=[{n:"Mind Gym",a:"Gary Mack, with David Casstevens",kw:"focus, concentration, confidence, visualisation, mental imagery, mental preparation",ds:"A sports-psychology guide to focus, confidence and mental preparation. Edition: McGraw-Hill, approx. 208 pages (editions differ, so the total is editable)."},
+{n:"A Mind for Numbers",a:"Barbara Oakley",au:"Barbara Oakley",th:3,m:3,sy:"key",kw:"focused and diffuse thinking, chunking, procrastination, recall, spaced repetition, interleaving, illusions of competence, sleep and memory, mathematics, science, practice",ds:"How to excel at maths and science, even if you struggled in school: focused and diffuse thinking, chunking, practice and memory. Edition: Tarcher/Penguin paperback, approx. 336 pages (editions differ, so the total is editable)."},
+{n:"Learning How to Learn",a:"Barbara Oakley, with Terrence Sejnowski and Alistair McConville",au:"Barbara Oakley",th:1,m:7,sy:"leaf",kw:"focus, procrastination, memory, chunking, recall, spaced repetition, practice, sleep, learning, study",ds:"A guide to studying well, drawing on the ideas of Oakley’s popular course of the same name: focus, memory, procrastination and practice. Edition: Tarcher/Penguin paperback, approx. 256 pages (editions differ, so the total is editable)."}];
+D.forEach(d=>{d.p0=d.p;const x=st[d.i];if(x&&x.t>0)d.p=x.t});
+const P=i=>Math.min(Math.max((st[i]&&st[i].r)||0,0),D[i].p);
+const S=i=>P(i)>=D[i].p?"Finished":(P(i)>0||(st[i]&&st[i].s==="r"))?"Currently reading":"Not started";
+let T,srt,med,avg,lg,sh;
+const dy=s=>Math.ceil(T/s),mo=d=>(d/30.4).toFixed(1);
+function calc(){const AL=D.map(d=>({t:d.t,p:d.p})).concat(WS.map((w,i)=>({t:WB[i].n,p:Math.max(1,w.t)})));T=sum(AL.map(d=>d.p));srt=AL.map(d=>d.p).sort((a,b)=>a-b);med=srt.length%2?srt[(srt.length-1)/2]:(srt[srt.length/2-1]+srt[srt.length/2])/2;avg=T/AL.length;lg=AL.reduce((a,b)=>b.p>a.p?b:a);sh=AL.reduce((a,b)=>b.p<a.p?b:a)}
+calc();
+let MI=-1;const YR=[2007,2017,2003,1979,1967,2003,1993,2016,1945,1953,1937,2023,2021,2003,1995,2008,2015,2016,2011,2021,2015,2016,2011,2005,2007,1958,1844],SR=[1,2,3,4,14,15,16,17,18,25];
+D.forEach(d=>{d.y=YR[d.i];d.sr=SR.includes(d.i+1)});
+const AT={W:"Won",S:"Shortlisted",H:"Honour"};
+const TH=[["#283746","#F3EBDD","#D5A642"],["#354C43","#F3EBDD","#C76D4B"],["#D5A642","#283746","#C76D4B"],["#547C78","#F3EBDD","#D5A642"],["#C76D4B","#F3EBDD","#283746"],["#A9BCC0","#283746","#354C43"]];
+const SY={key:"M8 15a4 4 0 1 1 3.4-6H21v3h-2v2h-3v-2h-4.6A4 4 0 0 1 8 15z",star:"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z",moon:"M15 3a9 9 0 1 0 6 12A7 7 0 0 1 15 3z",flame:"M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3-1-3-1-6 1-9z",leaf:"M5 19C5 9 11 5 20 4c0 9-4 15-13 15zM5 19l8-8",rocket:"M12 2c3 3 4 7 3 12H9c-1-5 0-9 3-12zM9 14l-3 4 4-1M15 14l3 4-4-1",mountain:"M2 20L9 7l4 7 3-4 6 10z",eye:"M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",book:"M4 5h7v14H4zM13 5h7v14h-7z",crown:"M3 18L5 7l4 5 3-7 3 7 4-5 2 11z",wind:"M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h7",hourglass:"M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"};
+const VI=[[0,6,"key"],[4,7,"star"],[1,2,"leaf"],[3,3,"rocket"],[2,1,"wind"],[5,3,"eye"],[0,0,"hourglass"],[3,8,"moon"],[2,2,"crown"],[4,5,"flame"],[1,2,"mountain"],[5,4,"wind"],[1,8,"book"],[0,4,"eye"],[3,7,"star"],[2,0,"crown"],[0,1,"key"],[4,6,"hourglass"],[4,0,"rocket"],[3,0,"star"],[2,5,"wind"],[5,6,"book"],[0,5,"leaf"],[1,1,"book"],[3,5,"wind"],[5,2,"crown"],[0,8,"flame"]];
+function art(m,a,f){const s=`stroke="${a}" fill="none" stroke-width="3"`;
+if(m===0)return `<circle cx="140" cy="88" r="64" fill="${a}"/><circle cx="140" cy="88" r="42" fill="none" stroke="${f}" stroke-width="3" opacity=".6"/><circle cx="140" cy="88" r="18" fill="${f}" opacity=".5"/>`;
+if(m===1)return [0,1,2,3,4].map(k=>`<rect x="0" y="${28+k*26}" width="200" height="12" fill="${a}" opacity="${.9-k*.13}"/>`).join("")+`<circle cx="150" cy="70" r="34" fill="${f}" opacity=".28"/>`;
+if(m===2)return `<path d="M16 236V150a84 84 0 0 1 168 0v86z" fill="${a}"/><path d="M50 236V152a50 50 0 0 1 100 0v84z" fill="${f}" opacity=".3"/><path d="M80 236v-84a20 20 0 0 1 40 0v84z" fill="${a}" opacity=".8"/>`;
+if(m===3)return `<path d="M200 0H70a130 130 0 0 0 130 130z" fill="${a}"/>`+Array.from({length:20},(_,k)=>`<circle cx="${24+(k%5)*16}" cy="${24+Math.floor(k/5)*16}" r="3.5" fill="${a}"/>`).join("");
+if(m===4)return `<circle cx="200" cy="0" r="142" fill="${a}" opacity=".9"/><circle cx="200" cy="0" r="86" fill="${f}" opacity=".18"/><circle cx="44" cy="150" r="14" fill="${a}"/>`;
+if(m===5)return [70,102,134].map(y=>`<path d="M0 ${y}q25-22 50 0t50 0t50 0t50 0" fill="none" stroke="${a}" stroke-width="7"/>`).join("")+`<circle cx="150" cy="40" r="26" fill="${a}"/>`;
+if(m===6)return `<rect x="88" y="22" width="88" height="88" fill="${a}"/><circle cx="88" cy="110" r="46" fill="${f}" opacity=".25"/><rect x="38" y="98" width="44" height="44" ${s}/>`;
+if(m===7)return Array.from({length:18},(_,k)=>{const t=k*Math.PI/9,r=k%2?58:78;return `<path d="M${140+22*Math.cos(t)} ${86+22*Math.sin(t)}L${140+r*Math.cos(t)} ${86+r*Math.sin(t)}" ${s}/>`}).join("")+`<circle cx="140" cy="86" r="16" fill="${a}"/>`;
+return `<path d="M24 206a78 78 0 0 1 156 0z" fill="${a}"/><path d="M0 206h200" ${s}/><path d="M30 226h144M62 246h80" ${s} opacity=".5"/>`}
+const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="${SY[n]}"/></svg>`;
+function tileh(tag,att,v,th,num,sym,title,au){const k=title.length>34?7.2:title.length>22?9:title.length>12?11:13.5;return `<${tag} class="t" ${att} style="--bg:${th[0]};--fg:${th[1]};--ac:${th[2]}"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">${art(v,th[2],th[1])}</svg><div class="tn"><b>${num}</b>${ico(sym)}</div><div class="tt"><span style="font-size:max(8.5px,${k}cqw)">${title}</span><i>${au}</i></div></${tag}>`}
+function tile(d){const v=VI[d.i];return tileh("button",`data-i="${d.i}" aria-label="${d.t}"`,v[1],TH[v[0]],String(d.i+1).padStart(2,"0"),v[2],d.t.replace(/ \(Young.*/,""),d.a)}
+function mgtile(){return tileh("div",'style="cursor:default"',0,TH[2],"WEEKLY","eye","Mind Gym","Gary Mack")}
+$("#hero").innerHTML=D.map(d=>tile(d)).join("");
+function bars(m,mx){return Object.entries(m).map(([k,v])=>`<div class="r"><span>${k}</span><div class="bar"><i style="width:${v/mx*100}%"></i></div><span>${v}</span></div>`).join("")}
+const lvm={};CF.forEach(c=>lvm[c]=cnt(d=>d.lv===c));const gm={};D.forEach(d=>gm[d.g]=(gm[d.g]||0)+1);
+const gs=Object.fromEntries(Object.entries(gm).sort((a,b)=>b[1]-a[1]));
+const sn=d=>d.t.replace(/ \(Young.*/,"");
+function libk(){$("#kp").innerHTML=kc([[D.length+3,"Books (27 + 3 Weekly)"],[T.toLocaleString("en"),"Total pages (est.)"],[avg.toFixed(0),"Average pages"],[med,"Median pages"],[dy(17.5)+" days","Whole collection at 17.5 pages/day (~"+mo(dy(17.5))+" mo)"],[nW,"Award-winning books"],[nA,"Books with awards or honours"],[nU,"Books with undisclosed sales"]])}
+function stats(){
+const wt=WS.map(w=>Math.max(1,w.t)),wrd=WS.map((w,i)=>Math.min(w.r,wt[i])),mr=sum(wrd),rd=sum(D.map(d=>P(d.i)))+mr,rm=T-rd,pc=rd/T*100,nf=cnt(d=>S(d.i)==="Finished")+wrd.filter((r,i)=>r>=wt[i]).length,nr=cnt(d=>S(d.i)==="Currently reading")+wrd.filter((r,i)=>r>0&&r<wt[i]).length,nn=D.length+WS.length-nf-nr,mx=Math.max(...wt,...D.map(d=>d.p)),L=n=>n.toLocaleString("en");const gsa={...gs};gsa["Non-fiction"]=(gsa["Non-fiction"]||0)+WS.length;
+const tx=`${pc.toFixed(1)}% of all pages read · ${nf} finished · ${nr} reading · ${nn} not started`;
+$("#ovb").style.width=pc+"%";$("#ovt").textContent=tx;$("#sob").style.width=pc+"%";$("#sot").textContent=tx;
+$("#skp").innerHTML=kc([[D.length+3,"Total books (27 + 3 Weekly)"],[L(T),"Total pages"],[L(rd),"Pages read"],[L(rm),"Pages remaining"],[pc.toFixed(1)+"%","Overall completion (by pages)"],[nn,"Not started"],[nr,"Currently reading"],[nf,"Completed"],[avg.toFixed(0),"Average pages per book"],[med,"Median book length"],[lg.p,"Longest: "+sn(lg)],[sh.p,"Shortest: "+sn(sh)]]);
+const C=2*Math.PI*54,da=C*pc/100;
+$("#charts").innerHTML=`<div class="panel"><h3>Pages read vs. remaining</h3><svg class="sv" viewBox="0 0 300 150" style="max-width:380px;display:block;margin:0 auto"><circle cx="75" cy="75" r="54" fill="none" stroke="var(--line)" stroke-width="18"/><circle cx="75" cy="75" r="54" fill="none" stroke="var(--tc)" stroke-width="18" stroke-dasharray="${da} ${C-da}" transform="rotate(-90 75 75)"/><text x="75" y="80" text-anchor="middle" style="font-size:18px;fill:var(--ink)">${pc.toFixed(1)}%</text><text x="150" y="68">Read: ${L(rd)}</text><text x="150" y="86">Remaining: ${L(rm)}</text></svg><div class="sans" style="font-size:12px;color:var(--mut);text-align:center">of ${L(T)} pages in total</div></div>
+<div class="panel"><h3>English difficulty (estimated CEFR, 27 main books)</h3>${bars(lvm,Math.max(...Object.values(lvm)))}</div>
+<div class="panel"><h3>Genre distribution</h3>${bars(gsa,Math.max(...Object.values(gsa)))}</div>
+<div class="panel pg"><h3>Page count by book (reading order)</h3>${D.map(d=>`<div class="r" title="${d.t}"><span>${d.i+1}</span><div class="bar"><i style="width:${d.p/mx*100}%"></i></div><span>${d.p}</span></div>`).join("")}${WB.map((b,i)=>`<div class="r" title="${b.n}"><span>W${i+1}</span><div class="bar"><i style="width:${wt[i]/mx*100}%"></i></div><span>${wt[i]}</span></div>`).join("")}</div>`;
+$("#pbb").innerHTML=D.map(d=>{const r=P(d.i);return `<div class="r" style="grid-template-columns:170px 1fr 78px" title="${d.t}"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${d.i+1}. ${sn(d)}</span><div class="bar"><i class="p" style="width:${r/d.p*100}%"></i></div><span>${r}/${d.p}</span></div>`}).join("")+`${WB.map((b,i)=>`<div class="r" style="grid-template-columns:170px 1fr 78px"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">W${i+1}. ${b.n}</span><div class="bar"><i class="p" style="width:${wrd[i]/wt[i]*100}%"></i></div><span>${wrd[i]}/${wt[i]}</span></div>`).join("")}`+`<div class="sans" style="font-size:12px;color:var(--mut);margin-top:6px">Bars show pages read out of each book’s total.</div>`;
+$("#est").innerHTML=kc([15,17.5,20].map(v=>[Math.ceil(rm/v)+" days","To finish the remaining "+L(rm)+" pages at "+v+" pages/day (~"+mo(Math.ceil(rm/v))+" months)"]))
+const fd=d=>d<=0?"Already complete":new Date(Date.now()+d*864e5).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),pd=v=>Math.ceil(rm/v),wk=d=>(d/7).toFixed(1),SP=[15,17.5,20,25,30],d15=pd(15);
+$("#est2").innerHTML=`<div class="kp" style="margin-top:22px">${kc([25,30].map(v=>[pd(v)+" days","At "+v+" pages/day: about "+wk(pd(v))+" weeks or "+mo(pd(v))+" months. Finish by "+fd(pd(v))]))}</div><div class="panel" style="margin-top:22px;overflow-x:auto"><h3>Comparing all five paces</h3><table class="cmp"><thead><tr><th>Pace</th><th>Time</th><th>Days</th><th>Weeks</th><th>Months</th><th>Finish date</th><th>Compared with 15/day</th></tr></thead><tbody>${SP.map(v=>{const d=pd(v);return `<tr${v>20?' class="nw"':""}><td>${v} pages/day</td><td style="min-width:110px"><div class="bar"><i style="width:${d15?d/d15*100:0}%"></i></div></td><td>${d}</td><td>${wk(d)}</td><td>${mo(d)}</td><td>${fd(d)}</td><td>${v===15?"Baseline":d15-d>0?(d15-d)+" days sooner":"No difference"}</td></tr>`}).join("")}</tbody></table><div class="sans" style="font-size:12px;color:var(--mut);margin-top:8px">Based on ${L(rm)} remaining pages across all 30 books, including Weekly Reading. Dates count from today.</div></div>`}
+function wr(i){const w=WS[i],t=Math.max(1,w.t),r=Math.min(w.r,t),pc=r/t*100;$("#wb"+i).style.width=pc+"%";$("#wx"+i).innerHTML=`<b>${r} / ${t} pages</b> · ${t-r} remaining`;$("#wst"+i).textContent=r>=t?"Completed":r>0?"Currently reading":"Not started";
+const g=w.last&&w.prev?w.last.r-w.prev.r:null;
+$("#wk"+i).innerHTML=kc([[r,"Pages read"],[t-r,"Pages remaining"],[pc.toFixed(1)+"%","Completion"],[w.last?w.last.r:"–","Pages at last weekly record"],[g===null?"–":(g>=0?"+":"")+g,"Change between last two records"]]);
+$("#wl"+i).textContent=w.last?"Last recorded "+w.last.d+" at "+w.last.r+" pages":"No weekly record yet"}
+function mgr(){WS.forEach((_,k)=>wr(k))}
+function wkInit(){$("#wkl").innerHTML=WB.map((b,i)=>`<div class="panel wk" id="wp${i}">${i===0?mgtile():tileh("div",'style="cursor:default"',b.m,TH[b.th],"WEEKLY",b.sy,b.n,b.au)}<div><h3>${b.n}</h3><div class="by">${b.a}</div><p class="sans" style="font-size:14px;color:var(--mut)">${b.ds}</p><div class="ch"><span class="g" id="wst${i}"></span><span id="rcw${i}">${rtxt("w"+i)}</span></div>
+<div class="bar" style="margin-top:10px"><i id="wb${i}" style="width:0"></i></div><div class="sans" id="wx${i}" style="font-size:13px;margin:6px 0"></div>
+<div class="pp"><div><label>Pages read</label><div class="stp"><button data-wg="${i}" data-n="-10">−10</button><button data-wg="${i}" data-n="-1">−</button><input type="number" id="wr${i}" data-wi="${i}" data-wf="r" min="0" inputmode="numeric" value="${WS[i].r}" aria-label="Pages read"><button data-wg="${i}" data-n="1">+</button><button data-wg="${i}" data-n="10">+10</button></div></div>
+<div><label>Total pages</label><input type="number" id="wt${i}" data-wi="${i}" data-wf="t" min="1" inputmode="numeric" value="${WS[i].t}" aria-label="Total pages"></div></div>
+<p><button class="b" data-wrec="${i}">Record this week’s progress</button> <span class="sans" id="wl${i}" style="font-size:13px;color:var(--mut)"></span></p>
+<div class="kp" id="wk${i}"></div>${ratebox("w"+i)}</div></div>`).join("")}
+$("#fg").innerHTML='<option value="">All genres</option>'+Object.keys(gs).map(g=>`<option>${g}</option>`).join("");
+$("#fl").innerHTML='<option value="">All English levels</option>'+CF.filter(c=>lvm[c]).map(c=>`<option>${c}</option>`).join("");
+function nowr(){const d=D.find(x=>S(x.i)==="Currently reading"),u=d||D.find(x=>S(x.i)==="Not started");if(!u){$("#now").innerHTML="";return}const v=VI[u.i],th=TH[v[0]],r=P(u.i);
+$("#now").innerHTML=`<div class="now" data-d="${u.i}" style="--bg:${th[0]};--fg:${th[1]};--ac:${th[2]}"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${art(v[1],th[2],th[1])}</svg><div class="nb"><div class="eyebrow" style="color:inherit;opacity:.8">${d?"Currently reading":"Up next"} · No. ${u.i+1}</div><h2>${sn(u)}</h2><div>${u.a}</div><div class="sans nm">${u.g} · <b>${r} / ${u.p} pages</b> · ${u.p-r} remaining</div><div class="bar"><i style="width:${r/u.p*100}%"></i></div></div></div>`}
+function ov(){libk();stats();nowr();ratings();dash()}
+function card(d){const dm=Math.ceil(d.p/17.5),i=d.i,r=P(i);return `<div class="c">${tile(d)}<div class="rtm"><span id="rcb${i}">${rtxt("b"+i)}</span>${fvb("b"+i)}</div><div class="ch"><span class="g">${d.g}</span><span>${d.lv} · ${d.df}/10</span><span id="pp${i}">${d.p} pp</span><span>~${dm} days</span>${d.at?`<span>${AT[d.at]}</span>`:""}${d.sr?"<span>Series</span>":""}<span id="sc${i}">${S(i)}</span></div><div class="dm" title="English difficulty ${d.df}/10"><s style="width:${d.df*10}%"></s></div>
+<div class="pr"><div class="bar"><i id="pb${i}" style="width:${r/d.p*100}%"></i></div><div id="pl${i}" class="sans" style="font-size:13px;margin-top:6px"><b>${r} / ${d.p} pages</b> · ${d.p-r} remaining</div>
+<div class="ctrl"><div class="pp"><div><label>Pages read</label><div class="stp"><button data-m="${i}" data-n="-10">−10</button><button data-m="${i}" data-n="-1">−</button><input type="number" inputmode="numeric" min="0" max="${d.p}" value="${r}" data-r="${i}" aria-label="Pages read"><button data-m="${i}" data-n="1">+</button><button data-m="${i}" data-n="10">+10</button></div></div>
+<div><label>Total pages (edit for your edition)</label><input type="number" inputmode="numeric" min="1" value="${d.p}" data-t="${i}" aria-label="Total pages"></div></div>
+<select data-s="${i}">${["Not started","Currently reading","Finished"].map(o=>`<option${S(i)===o?" selected":""}>${o}</option>`).join("")}</select>
+<p style="margin:10px 0 0"><button class="b" data-d="${i}">Details</button></p></div></div></div>`}
+function refc(i,k){const d=D[i],r=P(i),b=$("#pb"+i);if(b){b.style.width=(r/d.p*100)+"%";$("#pl"+i).innerHTML=`<b>${r} / ${d.p} pages</b> · ${d.p-r} remaining`;$("#sc"+i).textContent=S(i);$("#pp"+i).textContent=d.p+" pp";const q=document.querySelector(`[data-r="${i}"]`);if(q){q.max=d.p;if(k!==1)q.value=r}const t=document.querySelector(`[data-s="${i}"]`);if(t)t.value=S(i)}
+if(MI===i&&$("#mpb")){$("#mpb").style.width=(r/d.p*100)+"%";$("#mpl").innerHTML=`<b>${r} / ${d.p} pages</b> · ${d.p-r} remaining`;if(k!==2)$("#mpi").value=r}}
+function track(id,f,t){if(f===t)return;const n=new Date().toISOString();if(!BL[id])BL[id]={d:n,r:f};const u=UP[id];UP[id]={d:n,f:(u&&u.d.slice(0,10)===n.slice(0,10))?u.f:f,t}}
+function setR(i,v,k){const d=D[i],o=P(i);v=Math.max(0,Math.min(d.p,Math.round(+v)||0));st[i]=st[i]||{};st[i].r=v;if(v>0)delete st[i].s;track("b"+i,o,v);save();refc(i,k);ov()}
+function wSet(i,k,v){const w=WS[i],o=Math.min(w.r,w.t);v=Math.round(+v);if(k==="t"){if(!(v>=1))return;w.t=v;w.r=Math.min(w.r,v)}else w.r=Math.max(0,Math.min(w.t,v||0));if(k!=="t")track("w"+i,o,w.r);save();calc();wr(i);ov()}
+function render(){const q=$("#q").value.toLowerCase(),g=$("#fg").value,l=$("#fl").value,n=$("#fn").value,a=$("#fa").value,so=$("#so").value;
+let L=D.filter(d=>(!q||(d.t+d.a+d.g+d.th).toLowerCase().includes(q))&&(!g||d.g===g)&&(!l||d.lv===l)&&(!n||(n==="s"?d.p<250:n==="m"?d.p>=250&&d.p<=450:d.p>450))&&(!a||(a==="W"?d.at==="W":a==="any"?d.at:!d.at)));
+const f={o:(x,y)=>x.i-y.i,pd:(x,y)=>y.p-x.p,pa:(x,y)=>x.p-y.p,dd:(x,y)=>y.df-x.df||CF.indexOf(y.lv)-CF.indexOf(x.lv),da:(x,y)=>x.df-y.df||CF.indexOf(x.lv)-CF.indexOf(y.lv),td:(x,y)=>y.p-x.p,ta:(x,y)=>x.p-y.p}[so];
+L.sort(f);$("#grid").innerHTML=L.length?L.map(card).join(""):'<p class="sans">No books match these filters.</p>';ov()}
+["#q","#fg","#fl","#fn","#fa","#so"].forEach(s=>$(s).addEventListener("input",render));
+document.addEventListener("input",e=>{const x=e.target.dataset;if(x.r!==undefined)setR(+x.r,e.target.value,1);else if(x.t!==undefined){const v=Math.round(+e.target.value);if(v>=1){const i=+x.t;st[i]=st[i]||{};st[i].t=v;D[i].p=v;st[i].r=P(i);save();calc();refc(i);ov()}}else if(x.mr!==undefined)setR(MI,e.target.value,2);else if(x.wi!==undefined)wSet(+x.wi,x.wf,e.target.value);else if(x.rv!==undefined){const[a,f]=x.rv.split("|");XR[a]=XR[a]||{};XR[a][f]=e.target.value;save()}});
+document.addEventListener("change",e=>{const x=e.target.dataset;if(x.s!==undefined){const i=+x.s,v=e.target.value,d=D[i],o0=P(i);st[i]=st[i]||{};if(v==="Finished"){st[i].r=d.p;delete st[i].s}else if(v==="Not started"){st[i].r=0;delete st[i].s}else{if(P(i)>=d.p)st[i].r=0;if(P(i)===0)st[i].s="r"}track("b"+i,o0,P(i));save();refc(i);ov()}else if(x.r!==undefined)refc(+x.r);else if(x.t!==undefined)e.target.value=D[+x.t].p;else if(x.wi!==undefined){const w=WS[+x.wi];$("#wr"+x.wi).value=w.r;$("#wt"+x.wi).value=w.t}});
+document.addEventListener("click",e=>{if(e.target.id==="cv"){const g=$("#grid");g.classList.toggle("cp");e.target.textContent=g.classList.contains("cp")?"Switch to expanded view":"Switch to compact view";return}const m=e.target.closest("[data-m]");if(m){const i=+m.dataset.m;setR(i,P(i)+(+m.dataset.n),0);return}const g=e.target.closest("[data-wg]");if(g){const i=+g.dataset.wg;wSet(i,"r",WS[i].r+(+g.dataset.n));$("#wr"+i).value=WS[i].r;return}const rc=e.target.closest("[data-wrec]");if(rc){const k=+rc.dataset.wrec,w=WS[k];w.prev=w.last;w.last={d:new Date().toISOString().slice(0,10),r:Math.min(w.r,w.t)};save();wr(k)}});
+const esc=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const FL=[["a","Short review"],["l","What I liked most"],["n","What I learned"],["w","Who I would recommend it to"]];
+const stars=id=>[1,2,3,4,5].map(n=>`<button class="sb${(XR[id]&&XR[id].s>=n)?" on":""}" data-star="${id}" data-n="${n}" aria-label="${n} star${n>1?"s":""}">★</button>`).join("");
+const fvb=id=>`<button class="fv${XR[id]&&XR[id].f?" on":""}" data-fav="${id}" aria-pressed="${!!(XR[id]&&XR[id].f)}" aria-label="Favourite" title="Favourite"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>`;
+const rtxt=id=>XR[id]&&XR[id].s?"★ "+XR[id].s:"";
+function ratebox(id){const x=XR[id]||{};return `<div class="rb" data-rb="${id}"><div class="sr">${stars(id)}<button class="b2" data-clr="${id}">Clear</button>${fvb(id)}</div>${FL.map(f=>`<label>${f[1]}</label><textarea rows="${f[0]==="a"?3:2}" data-rv="${id}|${f[0]}">${esc(x[f[0]])}</textarea>`).join("")}<div class="sans" style="font-size:11px;color:var(--mut);margin-top:6px">Saved automatically</div></div>`}
+function refRate(id){const x=XR[id]||{},r=x.s||0;document.querySelectorAll(`[data-rb="${id}"] [data-star]`).forEach(b=>b.classList.toggle("on",+b.dataset.n<=r));document.querySelectorAll(`[data-fav="${id}"]`).forEach(b=>{b.classList.toggle("on",!!x.f);b.setAttribute("aria-pressed",!!x.f)});const m=$("#rc"+id);if(m)m.textContent=r?"★ "+r:"";ov()}
+const items=()=>D.map(d=>({id:"b"+d.i,t:sn(d),a:d.a,p:d.p,r:P(d.i),k:"b",i:d.i})).concat(WS.map((w,i)=>{const t=Math.max(1,w.t);return{id:"w"+i,t:WB[i].n,a:i===0?"Gary Mack":WB[i].au,p:t,r:Math.min(w.r,t),k:"w",i}}));
+const stt=it=>it.k==="b"?S(it.i):it.r>=it.p?"Finished":it.r>0?"Currently reading":"Not started";
+const thx=it=>it.k==="b"?VI[it.i][0]:(it.i===0?2:WB[it.i].th),mtf=it=>it.k==="b"?VI[it.i][1]:(it.i===0?0:WB[it.i].m);
+const opn=it=>it.k==="b"?`data-d="${it.i}"`:`data-wopen="${it.i}"`,ND=d=>new Date(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+function ratings(){const I=items(),R=I.filter(it=>XR[it.id]&&XR[it.id].s),n=R.length,av=n?R.reduce((a,it)=>a+XR[it.id].s,0)/n:0,fv=I.filter(it=>XR[it.id]&&XR[it.id].f).length;
+$("#rk").innerHTML=kc([[n?av.toFixed(2):"–","Average rating (rated books only)"],[n+" / "+I.length,"Books rated"],[fv,"Favourites"]]);
+const dist=[5,4,3,2,1].map(v=>R.filter(it=>XR[it.id].s===v).length),mx=Math.max(1,...dist);
+$("#rdist").innerHTML=[5,4,3,2,1].map((v,k)=>`<div class="r"><span>${"★".repeat(v)}</span><div class="bar"><i style="width:${dist[k]/mx*100}%"></i></div><span>${dist[k]}</span></div>`).join("");
+const top=[...R].sort((a,b)=>XR[b.id].s-XR[a.id].s).slice(0,5);
+$("#rtop").innerHTML=top.length?top.map(it=>`<div class="sans" style="font-size:14px;margin:6px 0"><span style="color:var(--tc)">${"★".repeat(XR[it.id].s)}</span> <b>${it.t}</b> <span class="muted">${it.a}</span></div>`).join(""):'<div class="sans muted" style="font-size:14px">No books rated yet.</div>'}
+function dash(){const I=items();I.forEach(it=>it.s=stt(it));const L=n=>n.toLocaleString("en"),pc=x=>Math.round(x.r/x.p*100),
+fin=I.filter(it=>it.s==="Finished"),rd=I.filter(it=>it.s==="Currently reading"),ns=I.filter(it=>it.s==="Not started"),pr=sum(I.map(it=>it.r)),pt=sum(I.map(it=>it.p)),ov=pr/pt*100;
+$("#dd").textContent=new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+$("#dov").innerHTML=`<div class="ovc big"><small>Overall completion</small><b>${ov.toFixed(1)}%</b><div class="bar"><i style="width:${ov}%"></i></div><small>${L(pr)} of ${L(pt)} pages</small></div>`+[[I.length,"Total books"],[fin.length,"Completed"],[rd.length,"Currently reading"],[ns.length,"Not started"],[L(pr),"Pages read"],[L(pt-pr),"Pages remaining"]].map(k=>`<div class="ovc"><b>${k[0]}</b><small>${k[1]}</small></div>`).join("");
+const rec=x=>UP[x.id]?UP[x.id].d:"",srt2=[...rd].sort((a,b)=>rec(b)<rec(a)?-1:rec(b)>rec(a)?1:0);
+$("#dcur").innerHTML=rd.length?`<div class="cur">${srt2.slice(0,3).map(it=>{const th=TH[thx(it)];return `<div class="now" ${opn(it)} style="--bg:${th[0]};--fg:${th[1]};--ac:${th[2]}"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${art(mtf(it),th[2],th[1])}</svg><div class="nb"><div class="eyebrow" style="color:inherit;opacity:.8">${it.k==="w"?"Weekly Reading":"No. "+(it.i+1)}</div><h2>${it.t}</h2><div>${it.a}</div><div class="sans nm"><b>${it.r} / ${it.p} pages</b> · ${it.p-it.r} remaining · ${pc(it)}%</div><div class="bar"><i style="width:${pc(it)}%"></i></div></div></div>`}).join("")}</div>`:'<p class="sans muted empty">Nothing in progress right now. Start a book from the Library.</p>';
+$("#dcont").innerHTML=rd.length?rd.map(it=>`<div class="mc" ${opn(it)} style="border-left:5px solid ${TH[thx(it)][0]}"><div class="by sans" style="font-size:12px">${it.k==="w"?"Weekly Reading":"No. "+(it.i+1)}</div><h3>${it.t}</h3><div class="by">${it.a}</div><div class="bar"><i style="width:${pc(it)}%"></i></div><div class="sans" style="font-size:12px">${it.r} / ${it.p} pages · ${pc(it)}%</div></div>`).join(""):'<p class="sans muted empty">No books in progress yet.</p>';
+const m=Object.fromEntries(I.map(it=>[it.id,it])),E=[];
+Object.entries(UP).forEach(([id,u])=>{if(m[id])E.push({id,d:u.d,f:u.f,t:u.t})});
+WS.forEach((w,i)=>{const id="w"+i;if(w.last&&!E.some(e=>e.id===id&&e.d.slice(0,10)>=w.last.d))E.push({id,d:w.last.d,f:w.prev?w.prev.r:null,t:w.last.r,wk:1})});
+E.sort((a,b)=>b.d<a.d?-1:b.d>a.d?1:0);
+$("#drec").innerHTML=E.length?E.slice(0,6).map(e=>{const it=m[e.id];return `<div class="rw"><div><b>${it.t}</b> <span class="by">${it.a}</span></div><div class="sans muted" style="font-size:13px;text-align:right">${ND(e.d)}</div><div class="sans" style="font-size:13px">${e.f===null?"Now at "+e.t:e.f+" → "+e.t} of ${it.p} pages${e.wk?" · weekly record":""}</div></div>`}).join(""):'<p class="sans muted empty" style="margin:0">No progress changes recorded yet. Updates you make from now on will appear here.</p>';
+let gain=0,t0=null;Object.entries(BL).forEach(([id,b])=>{if(m[id]){gain+=Math.max(0,m[id].r-b.r);if(t0===null||b.d<t0)t0=b.d}});
+const span=t0?(Date.now()-new Date(t0))/864e5:0,lb=fin.reduce((a,b)=>!a||b.p>a.p?b:a,null),ma=rd.reduce((a,b)=>!a||b.r/b.p>a.r/a.p?b:a,null);
+$("#dq").innerHTML=kc([[span>=7&&gain>0?(gain/span).toFixed(1):"–",span>=7&&gain>0?"Average pages read per day (from recorded progress)":"Average pages per day: needs 7+ days of recorded progress"],[lb?L(lb.p)+" pages":"–",lb?"Longest book completed: "+lb.t:"Longest book completed: none yet"],[ma?pc(ma)+"%":"–",ma?"Most advanced: "+ma.t:"Most advanced book: none in progress"],[L(pt-pr),"Overall remaining pages"]]);
+const fv=I.filter(it=>XR[it.id]&&XR[it.id].f);
+$("#dfav").innerHTML=fv.length?fv.map(it=>`<div class="mc" ${opn(it)}><div style="display:flex;align-items:center"><span class="sans" style="font-size:13px;color:var(--tc)">${rtxt(it.id)||"Not rated"}</span>${fvb(it.id)}</div><h3>${it.t}</h3><div class="by">${it.a}</div></div>`).join(""):'<p class="sans muted empty">No favourites yet. Tap the bookmark on any book to add it.</p>'}
+
+/* ===== Personal Knowledge Universe ===== */
+const KS={psy:"Psychology",lrn:"Learning & Education",mem:"Memory",phi:"Philosophy",soc:"Society & Politics",his:"History & War",beh:"Human Behaviour",lit:"Literature & Storytelling",sci:"Science & Technology",mat:"Mathematics & Problem-solving",dev:"Personal Development",eth:"Ethics & Justice",fam:"Family & Belonging"};
+const LX=[
+"power~Power & authority~c~soc,beh,eth~power;authority;ambition;corrupt;revolution~How power is gained, held, abused and resisted by individuals and institutions.~Explains how societies and groups are controlled or changed.~Reading politics, institutions and leadership critically",
+"propaganda~Propaganda & media~c~soc,beh~propaganda;media~Information shaped deliberately to steer what people believe and do.~Shows how beliefs can be manipulated.~Checking sources and spotting persuasion techniques",
+"censorship~Censorship & control of knowledge~c~soc,phi~censorship~Restricting what people may read, say or know.~Control of knowledge is a tool of control over people.~Defending open access to information",
+"conformity~Conformity vs individuality~c~soc,psy~conformity;individuality;sameness~The pull to think and act like everyone else versus the value of being distinct.~Explains social pressure and its cost to individuality.~Recognising peer pressure in groups and organisations",
+"freedom~Freedom & free will~c~phi,soc~freedom;free will~The ability to choose one’s own path, and the social limits placed on it.~Central to debates about rights, choice and responsibility.~Weighing personal choice against social rules",
+"justice~Justice & revenge~c~eth,soc~justice;revenge~Fair treatment under rules, versus punishment driven by personal vengeance.~Separates principled justice from retaliation.~Judging fairness in disputes and punishments",
+"ethics~Ethics & morality~c~eth,phi~ethic;moral~Principles about right and wrong, especially when choices carry heavy consequences.~Guides decisions where rules run out.~Thinking through difficult decisions at work and in life",
+"mortality~Mortality & death~c~phi,psy~mortality;death~The fact that life ends, and how people and societies live with it.~Shapes values, meaning and how people face loss.~Putting priorities in perspective",
+"inequality~Class & inequality~c~soc,his~class!;inequalit;hunger;poverty~Unequal access to wealth, power and opportunity between groups.~Underlies many social conflicts.~Understanding social divisions and public policy",
+"prejudice~Prejudice~c~soc,beh~prejudice~Judging people by the group they belong to rather than as individuals.~Drives discrimination and conflict.~Challenging bias in oneself and others",
+"faith~Faith & dogma~c~phi,soc~faith;dogma~Belief held on trust or authority rather than evidence.~Frames the tension between belief, doubt and inquiry.~Examining how beliefs are formed",
+"friendship~Friendship & loyalty~c~beh,fam~friend;loyalt~Bonds of trust and mutual support between people.~Underpins cooperation and resilience.~Building and keeping trusted relationships",
+"family~Family & belonging~c~fam,psy~family;belong;home!;love!~The people and places that make us feel we belong.~Shapes security and sense of self.~Understanding the support networks around you",
+"identity~Identity & growing up~c~psy,fam~identity;growing up;childhood~Who we become as we mature and how we see ourselves.~Central to personal development and coming-of-age.~Reflecting on your values and roles",
+"courage~Courage & resilience~c~psy,dev~courage;resilien;persever;heroism;hope;sacrific;surviv~Acting despite fear and recovering from setbacks.~Determines whether people persist through difficulty.~Building persistence in hard projects",
+"grief~Grief & emotion~c~psy~grief;sorrow;loss;anger;acceptance;trauma;emotion~Coming to terms with loss, pain and strong feelings.~Healthy emotional processing supports well-being.~Supporting yourself and others through loss",
+"memory~Memory~c~mem,psy,lrn~memor;remember~How information is stored, kept and recalled, and what happens when it fades.~Memory underlies learning, identity and culture.~Studying with memory-friendly methods",
+"storytelling~Storytelling & legend~c~lit,soc~storytelling;legend;folklore;words!;music!~Stories as a way to pass on culture, memory and meaning.~Stories shape how communities understand themselves.~Using narrative to explain and remember ideas",
+"truth~Truth & honesty~c~phi,eth~truth~What is actually the case, as opposed to what is believed or told.~Trust and good decisions depend on it.~Fact-checking and honest communication",
+"war~War & violence~c~his,soc~war!;violence~Organised conflict and violence and their human cost.~Shows how societies break down and recover.~Understanding historical and current conflicts",
+"humanity~Human nature~c~beh,phi~human nature;humanity;greed~Enduring traits of people: capacity for kindness, greed and cruelty.~Frames how we judge behaviour.~Making sense of people’s motivations",
+"nature~Nature & wonder~c~sci,lit~(?<!human )nature;wonder;mythical;magic!~Curiosity and awe about the natural and the imagined world.~Wonder is a starting point for science and art.~Cultivating curiosity",
+"absurdity~Humour & absurdity~c~lit,phi~absurd;humou?r;comed;bureaucrac;meaning of life~Comedy that exposes the oddness of rules and of existence.~Humour makes difficult ideas approachable.~Using humour to question assumptions",
+"neurodiversity~Neurodiversity~c~psy,soc~neurodiversity~Natural variation in how brains think and perceive.~Challenges one-size-fits-all views of ability.~Designing inclusive environments",
+"science~Science & scepticism~c~sci~science;first contact;engineering;dogma~Understanding the world through evidence, testing and doubt.~The method behind reliable knowledge.~Evaluating claims against evidence",
+"technology~Technology & society~c~sci,soc~technolog~How tools and machines change what people can do and how they live.~Raises questions of benefit, risk and control.~Assessing new technology critically",
+"problemsolving~Problem-solving & logic~c~mat,dev~problem-solving;logic;ingenuity;intelligen;puzzle;riddle;heist~Breaking a problem into parts and finding workable solutions by reasoning.~A core skill for study, work and life.~Tackling unfamiliar problems systematically",
+"teamwork~Teamwork & cooperation~c~beh,dev~teamwork;cooperat~Combining different skills to achieve what one person cannot.~Most real challenges are collective.~Collaborating effectively in groups",
+"education~Education & knowledge~c~lrn,soc~education;knowledge~Formal and informal ways people gain knowledge and skills.~Opens opportunity and enables change.~Valuing and seeking structured learning",
+"learning~Learning & study skills~c~lrn,dev~learn;study;studying~Methods for acquiring and retaining new knowledge or skills.~Better methods save time and deepen understanding.~Planning effective study sessions",
+"chunking~Chunking~t~lrn,mem~chunking~Grouping information into meaningful units so it fits in working memory.~Turns complex material into manageable, reusable pieces.~Practising a formula until it feels like one unit of thought",
+"focusdiffuse~Focused & diffuse thinking~t~psy,lrn~diffuse~Two modes of thinking: concentrated attention and relaxed, wide-ranging thought.~Explains why breaks can help with hard problems.~Alternating intense study with rest or a walk",
+"focus~Focus & concentration~c~psy,dev~focus!;concentrat~Directing and sustaining attention on one task.~The quality of attention sets the quality of learning and performance.~Removing distractions while studying or performing",
+"procrastination~Procrastination~a~dev,psy~procrastinat~Delaying tasks despite knowing it will cost you later.~Lies behind many missed goals and last-minute cramming.~Short timed work sessions; focusing on process, not product",
+"activerecall~Active recall~a~lrn,mem~recall;retrieval~Retrieving information from memory instead of simply re-reading it.~One of the most reliable ways to make learning stick.~Self-testing and flashcards",
+"spaced~Spaced repetition~a~lrn,mem~spaced;spacing~Reviewing material at increasing intervals over time.~Slows forgetting and builds durable memory.~Scheduling reviews across days and weeks",
+"interleaving~Interleaving~a~lrn,mat~interleav~Mixing different topics or problem types within a study session.~Teaches you to choose the right method, not just apply one.~Mixing problem types in practice sets",
+"illusion~Illusions of competence~t~psy,lrn~illusion~Feeling that you know material when you cannot actually use it.~Explains why re-reading feels productive but often is not.~Testing yourself to find real gaps",
+"sleep~Sleep & memory consolidation~c~psy,mem~sleep~Sleep helps the brain stabilise and store what was learned.~Skipping sleep undermines learning.~Protecting sleep before exams and performances",
+"confidence~Confidence & self-belief~c~psy,dev~confidence;self-belief~Trust in one’s ability to perform and improve.~Influences effort, persistence and results.~Building confidence through preparation",
+"visualisation~Visualisation & mental imagery~a~psy,dev~visuali;imagery~Rehearsing actions or outcomes vividly in the mind.~Prepares mind and body before real performance.~Mental rehearsal before a presentation or event",
+"mentalprep~Mental preparation & performance~a~dev,psy~mental preparation;performance~Preparing mind-set and routines to perform well under pressure.~Skill alone does not guarantee results under pressure.~Pre-performance routines",
+"practice~Deliberate practice & habit~a~dev,lrn~practice;habit;routine~Repeated, focused practice and routines that build skill.~Skill is built through consistent effort.~Daily practice schedules",
+"mathematics~Mathematical thinking~c~mat,sci~mathematic;maths;numbers~Reasoning with numbers, patterns and structure.~Foundational for science, technology and clear reasoning.~Learning maths through practice and chunking"];
+const LXC=LX.map(x=>{const[id,n,t,sb,k,e,w,a]=x.split("~");return{id,n,t,sb:sb.split(","),al:k.split(";").map(z=>z.replace(/!$/,"")).join(", "),re:new RegExp("\\b(?:"+k.split(";").map(z=>z.replace(/!$/,"\\b")).join("|")+")","i"),e,w,a}});
+const RT={S:["Similar ideas","#547C78",""],T:["Shared themes","#D5A642","2 5"],C:["Cause & effect","#C76D4B",""],U:["Supporting principles","#354C43","7 3"],X:["Contrasting perspectives","#283746","1 5"],A:["Practical applications","#795B46","10 4 2 4"],member:["Subject membership","#A9BCC0",""],mention:["Book mentions","#B9A98C",""]};
+const RL=[
+"activerecall|spaced|U|Spaced repetition schedules recall attempts: practising retrieval at increasing intervals strengthens long-term memory.",
+"activerecall|memory|C|Pulling information out of memory strengthens the memory trace more than re-reading it does.",
+"spaced|memory|C|Spreading study over time slows forgetting and builds durable memory.",
+"chunking|memory|U|A chunk bundles related pieces into one unit that working memory can hold and recall.",
+"chunking|mathematics|A|Mastering a procedure or formula as a single chunk is how mathematical skill is built up.",
+"focusdiffuse|problemsolving|U|Stepping away lets diffuse thinking connect ideas that focused effort could not link.",
+"focusdiffuse|focus|X|The two thinking modes pull in opposite directions: concentrated attention versus relaxed, wide-ranging thought.",
+"procrastination|focus|C|Putting a task off breaks concentration; short focused work periods help counter it.",
+"procrastination|practice|A|Routines and a process-focused approach make practice happen despite procrastination.",
+"sleep|memory|C|Sleep consolidates what was learned during the day into long-term memory.",
+"illusion|activerecall|X|Re-reading creates a false feeling of knowing; testing yourself reveals what you really know.",
+"interleaving|problemsolving|U|Mixing problem types teaches you to choose the right method instead of repeating one.",
+"learning|education|S|Both concern how people acquire knowledge, whether in school or through self-study.",
+"learning|chunking|A|Chunking is a concrete study technique within learning how to learn.",
+"learning|practice|U|Skill grows through repeated, focused practice.",
+"mathematics|problemsolving|S|Mathematical thinking is a structured form of problem-solving.",
+"mathematics|science|U|Mathematics is the language and toolkit of science and engineering.",
+"confidence|mentalprep|U|Self-belief is part of preparing the mind to perform.",
+"visualisation|mentalprep|A|Mental rehearsal is a practical preparation technique.",
+"focus|mentalprep|U|Concentration under pressure is central to performing well.",
+"confidence|courage|S|Self-belief and courage both let a person act despite doubt.",
+"visualisation|memory|T|Mental imagery is also used as a memory aid, so the two ideas overlap.",
+"focus|practice|U|Deliberate practice depends on sustained attention.",
+"memory|storytelling|T|Stories are one way communities preserve and pass on memory.",
+"problemsolving|science|S|Scientific work is largely disciplined problem-solving.",
+"problemsolving|courage|U|Persistence under pressure keeps solutions coming when things go wrong.",
+"problemsolving|teamwork|U|Pooling skills lets groups solve problems no individual could.",
+"education|problemsolving|A|Education gives people the tools to solve practical, real-world problems.",
+"neurodiversity|problemsolving|T|A different way of thinking can bring a distinctive, logical approach to problems.",
+"power|propaganda|U|Controlling information is one way of holding power.",
+"propaganda|censorship|S|Both shape what people are allowed to know or believe.",
+"censorship|conformity|C|Restricting ideas encourages everyone to think and act alike.",
+"conformity|freedom|X|Enforced sameness stands against freedom and free will.",
+"conformity|identity|X|Pressure to conform suppresses individual identity.",
+"power|freedom|X|Concentrated power tends to restrict the freedom of others.",
+"power|inequality|C|Unequal power produces unequal conditions between social classes.",
+"inequality|justice|X|Injustice grows where inequality goes unchallenged; justice is the opposing aim.",
+"justice|ethics|S|Questions of justice are questions about what is morally right.",
+"ethics|mortality|T|Moral dilemmas sharpen when life and death are at stake.",
+"technology|ethics|T|New technology raises moral questions about how it should be used.",
+"technology|censorship|T|Technology and media can be used to control what people see and read.",
+"war|humanity|X|War tests and exposes the best and worst of human nature.",
+"war|inequality|T|Conflict and social divides often feed each other.",
+"family|identity|U|Where we belong shapes who we become.",
+"friendship|teamwork|S|Loyal friendship is a foundation for working well together.",
+"friendship|family|S|Chosen friends can become a found family.",
+"truth|storytelling|X|Stories can preserve or distort truth: legend versus fact.",
+"science|faith|X|Reason and evidence are set against dogma and unquestioned belief.",
+"grief|memory|T|Loss is carried through memory.",
+"courage|grief|T|Facing loss and fear takes courage and builds resilience.",
+"prejudice|inequality|C|Prejudice sustains social divisions.",
+"prejudice|faith|T|Belief can be used to justify prejudice, or to challenge it.",
+"nature|science|S|Both start from wonder and curiosity about the natural world."];
+const FLD={themes:"themes",topics:"topic list",description:"description"};
+const TONLY=new Set(["power"]);
+const EXTRACTORS=[{id:"lexicon",enabled:true,label:"Catalogue metadata + concept lexicon",run:b=>{const o=[];LXC.forEach(c=>{for(const f of ["themes","topics","description"]){if(f==="description"&&TONLY.has(c.id))continue;const v=b.f[f];if(v&&c.re.test(v)){o.push([c.id,f]);break}}});return o}},{id:"ai",enabled:false,label:"AI full-text concept extraction",needs:"an AI connection, which is not configured here"}];
+const kbooks=()=>D.map(d=>({id:"b"+d.i,t:sn(d),a:d.a,f:{themes:d.th,description:d.ds}})).concat(WB.map((b,i)=>({id:"w"+i,t:b.n,a:i===0?"Gary Mack":b.au,f:{topics:b.kw,description:b.ds}})));
+const hsh=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)};
+const ksig=()=>hsh("layout2"+JSON.stringify(kbooks().map(b=>b.f))+LX.join("")+RL.join(""));
+function layoutKN(N,E){const m={};N.forEach(n=>{m[n.id]=n;n.vx=n.vy=0});
+const SB=N.filter(n=>n.t==="subject"),R=Math.max(320,SB.length*46),anc={};
+SB.forEach((s,i)=>{const a=-Math.PI/2+i*2*Math.PI/SB.length;anc[s.id]=[Math.cos(a)*R,Math.sin(a)*R];s.x=anc[s.id][0];s.y=anc[s.id][1]});
+const grp={};N.forEach(n=>{if(n.sb){const k="s:"+n.sb[0];(grp[k]=grp[k]||[]).push(n)}});
+Object.entries(grp).forEach(([k,L])=>L.forEach((n,i)=>{const a=anc[k],c=Math.atan2(a[1],a[0]),t=c+(i-(L.length-1)/2)*.6,r=100+38*Math.floor(i/5);n.x=a[0]+Math.cos(t)*r;n.y=a[1]+Math.sin(t)*r}));
+N.filter(n=>n.t==="book").forEach((b,i)=>{const cs=N.filter(c=>c.bk&&c.bk[b.id]);let x=0,y=0;cs.forEach(c=>{x+=c.x;y+=c.y});b.x=x/cs.length*.85+Math.cos(i*2.4)*34;b.y=y/cs.length*.85+Math.sin(i*2.4)*34});
+const L={mention:110,member:105,S:130,T:160,C:140,U:130,X:160,A:140},K={mention:.012,member:.05};
+for(let it=0;it<650;it++){const al=Math.max(.03,1-it/520);
+for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j];let dx=b.x-a.x,dy=b.y-a.y,d2=dx*dx+dy*dy+.5,d=Math.sqrt(d2),mn=a.r+b.r+(a.t==="book"||b.t==="book"?24:50),k=mn*mn*2.4*al/d2;if(d<mn)k+=(mn-d)*.07;dx/=d;dy/=d;a.vx-=dx*k;a.vy-=dy*k;b.vx+=dx*k;b.vy+=dy*k;if(a.t!=="book"&&b.t!=="book"){const lw=(Math.min(26,a.n.length)+Math.min(26,b.n.length))*2.9,ax=Math.abs(b.x-a.x),ay=Math.abs(b.y-a.y)-(a.r+b.r)/2;if(ax<lw&&ay<30){const q=(30-ay)*.05*al,sg=b.y>=a.y?1:-1;a.vy-=sg*q;b.vy+=sg*q}}}
+E.forEach(e=>{const a=m[e.a],b=m[e.b];let dx=b.x-a.x,dy=b.y-a.y,d=Math.sqrt(dx*dx+dy*dy)+.01,t=(L[e.y]||120)+(a.r+b.r)/2,f=(d-t)*(e.y==='member'?(e.b==='s:'+a.sb[0]?.1:.012):(K[e.y]||.016))*al;dx/=d;dy/=d;a.vx+=dx*f;a.vy+=dy*f;b.vx-=dx*f;b.vy-=dy*f});
+SB.forEach(s=>{s.vx+=(anc[s.id][0]-s.x)*.06;s.vy+=(anc[s.id][1]-s.y)*.06});
+N.forEach(n=>{n.vx*=.74;n.vy*=.74;n.x+=Math.max(-16,Math.min(16,n.vx));n.y+=Math.max(-16,Math.min(16,n.vy))})}
+N.forEach(n=>{n.x=Math.round(n.x*10)/10;n.y=Math.round(n.y*10)/10;delete n.vx;delete n.vy})}
+function genKN(){const B=kbooks(),N={},E=[],bc={};
+B.forEach(b=>{N[b.id]={id:b.id,t:"book",n:b.t,a:b.a};EXTRACTORS.filter(x=>x.enabled).forEach(x=>x.run(b).forEach(([c,f])=>{bc[c]=bc[c]||{};if(!bc[c][b.id])bc[c][b.id]=f}))});
+const sj=new Set();
+LXC.forEach(c=>{const bk=bc[c.id];if(!bk)return;N[c.id]={id:c.id,t:c.t==="t"?"theory":c.t==="a"?"app":"concept",n:c.n,e:c.e,w:c.w,ap:c.a,al:c.al,sb:c.sb,bk};c.sb.forEach(x=>{sj.add(x);E.push({a:c.id,b:"s:"+x,y:"member",r:c.n+" belongs to the subject "+KS[x]+".",ev:"catalogue"})});for(const b in bk)E.push({a:b,b:c.id,y:"mention",r:"Found in this book’s catalogue "+FLD[bk[b]]+".",ev:bk[b]})});
+sj.forEach(x=>N["s:"+x]={id:"s:"+x,t:"subject",n:KS[x]});
+RL.forEach(l=>{const[a,b,y,r]=l.split("|");if(!N[a]||!N[b])return;const x=Object.keys(N[a].bk).filter(k=>N[b].bk[k]);E.push({a,b,y,r,ev:x.length?"direct":"thematic",bk:x.length?x:[...new Set([...Object.keys(N[a].bk),...Object.keys(N[b].bk)])]})});
+E.forEach((e,i)=>e.id="e"+i);const deg={};E.forEach(e=>{if(e.y!=="mention"&&e.y!=="member"){deg[e.a]=(deg[e.a]||0)+1;deg[e.b]=(deg[e.b]||0)+1}});
+const nodes=Object.values(N);nodes.forEach(n=>{n.r=n.t==="subject"?16+3*Math.sqrt(E.filter(e=>e.b===n.id).length):n.t==="book"?8:6+2.6*Math.sqrt((deg[n.id]||0)+.5*Object.keys(n.bk).length)});
+layoutKN(nodes,E);return{v:1,sig:ksig(),gen:new Date().toISOString(),nodes,edges:E}}
+const NT={concept:["Concept","#547C78"],theory:["Theory / framework","#D5A642"],app:["Practical application","#C76D4B"],subject:["Broad subject","#354C43"],book:["Book","#283746"]};
+const EVL={direct:"Directly supported",thematic:"Thematic interpretation",catalogue:"Catalogue data",themes:"Catalogue themes",description:"Catalogue description",topics:"Topic list (not full-text checked)"};
+const evb=v=>`<span class="ev ${v==="thematic"?"t":"d"}">${EVL[v]}</span>`;
+const U={z:1,px:0,py:0,sel:null,se:null,q:"",bk:"",sj:"",vis:{concept:1,theory:1,app:1,subject:1,book:0},rel:{S:1,T:1,C:1,U:1,X:1,A:1,member:1,mention:1},drawn:0};
+let NM={},EI={},ADJ={},VISN=new Set(),VISE=new Set();
+const usize=()=>{const r=$("#ugraph").getBoundingClientRect();return[r.width||900,r.height||600]};
+const applyT=()=>$("#uvp").setAttribute("transform",`translate(${U.px},${U.py}) scale(${U.z})`);
+function lineXY(e){const a=NM[e.a],b=NM[e.b];let x2=b.x,y2=b.y;if(e.y==="C"){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;x2-=dx/d*(b.r+3);y2-=dy/d*(b.r+3)}return[a.x,a.y,x2,y2]}
+function edgeSVG(e){const p=lineXY(e),t=RT[e.y],w=e.y==="mention"?1:e.y==="member"?.9:(e.ev==="direct"?2.4:1.7),o=e.y==="mention"||e.y==="member"?.45:(e.ev==="thematic"?.65:.95),c=`x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}"`;
+return `<g class="ue" data-e="${e.id}"><line class="eh" ${c}/><line class="el" ${c} stroke="${t[1]}" stroke-width="${w}" opacity="${o}"${t[2]?` stroke-dasharray="${t[2]}"`:""}${e.y==="C"?' marker-end="url(#arr)"':""}/></g>`}
+function nodeSVG(n){const r=n.r,c=NT[n.t][1];let sh;
+if(n.t==="theory")sh=`<rect x="${-r*.85}" y="${-r*.85}" width="${r*1.7}" height="${r*1.7}" transform="rotate(45)" fill="${c}"/>`;
+else if(n.t==="app")sh=`<path d="M${-r} ${r*.55}A${r} ${r} 0 0 1 ${r} ${r*.55}Z" fill="${c}"/>`;
+else if(n.t==="book")sh=`<rect x="-7" y="-9" width="14" height="18" fill="${c}"/>`;
+else if(n.t==="subject")sh=`<circle r="${r}" fill="${c}"/><circle r="${r-5}" fill="none" stroke="#F3EBDD" stroke-width="1.5"/>`;
+else sh=`<circle r="${r}" fill="${c}"/>`;
+const lb=n.n.length>26?n.n.slice(0,25)+"…":n.n;
+return `<g class="un ${n.t}" data-n="${n.id}" transform="translate(${n.x},${n.y})">${sh}<text y="${n.t==="book"?19:r+13}" text-anchor="middle">${esc(lb)}</text></g>`}
+function drawKN(){NM=Object.fromEntries(KN.nodes.map(n=>[n.id,n]));EI=Object.fromEntries(KN.edges.map(e=>[e.id,e]));ADJ={};KN.edges.forEach(e=>{(ADJ[e.a]=ADJ[e.a]||[]).push(e);(ADJ[e.b]=ADJ[e.b]||[]).push(e)});
+$("#usvg").innerHTML=`<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C76D4B"/></marker></defs><g id="uvp"><g id="ued">${KN.edges.map(edgeSVG).join("")}</g><g id="und">${KN.nodes.map(nodeSVG).join("")}</g></g>`;U.drawn=1;applyVis();fit()}
+function applyVis(){VISN=new Set();KN.nodes.forEach(n=>{let ok=U.vis[n.t];
+if(ok&&U.bk){if(n.t==="book")ok=n.id===U.bk;else if(n.t==="subject")ok=KN.nodes.some(c=>c.sb&&c.sb.includes(n.id.slice(2))&&c.bk[U.bk]);else ok=!!n.bk[U.bk]}
+if(ok&&U.sj){if(n.t==="subject")ok=n.id==="s:"+U.sj;else if(n.t==="book")ok=KN.nodes.some(c=>c.sb&&c.sb.includes(U.sj)&&c.bk[n.id]);else ok=n.sb.includes(U.sj)}
+if(ok)VISN.add(n.id)});
+VISE=new Set(KN.edges.filter(e=>U.rel[e.y]&&VISN.has(e.a)&&VISN.has(e.b)).map(e=>e.id));paint()}
+function paint(){const sel=U.sel,se=U.se,nb=new Set(),q=U.q.trim().toLowerCase();
+if(sel){nb.add(sel);(ADJ[sel]||[]).forEach(e=>{if(VISE.has(e.id)){nb.add(e.a);nb.add(e.b)}})}if(se){nb.add(EI[se].a);nb.add(EI[se].b)}
+document.querySelectorAll("#und .un").forEach(g=>{const id=g.dataset.n;g.classList.toggle("hide",!VISN.has(id));g.classList.toggle("dim",!!(sel||se)&&!nb.has(id));g.classList.toggle("sel",id===sel);g.classList.toggle("hit",!!q&&nmatch(NM[id],q))});
+document.querySelectorAll("#ued .ue").forEach(g=>{const e=EI[g.dataset.e];g.classList.toggle("hide",!VISE.has(e.id));g.classList.toggle("dim",!!(sel||se)&&!((sel&&(e.a===sel||e.b===sel))||se===e.id));g.classList.toggle("sel",se===e.id)})}
+const nmatch=(n,q)=>n.n.toLowerCase().includes(q)||(n.al&&n.al.toLowerCase().includes(q))||(n.a&&n.a.toLowerCase().includes(q));
+function fit(){const[W,H]=usize(),vs=KN.nodes.filter(n=>VISN.has(n.id));if(!vs.length)return;let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;vs.forEach(n=>{x0=Math.min(x0,n.x-n.r);x1=Math.max(x1,n.x+n.r);y0=Math.min(y0,n.y-n.r);y1=Math.max(y1,n.y+n.r+14)});const z=Math.min(W/(x1-x0+80),H/(y1-y0+80),1.8);U.z=z;U.px=W/2-(x0+x1)/2*z;U.py=H/2-(y0+y1)/2*z;applyT()}
+function zoomAt(cx,cy,f){const r=$("#ugraph").getBoundingClientRect(),sx=cx-r.left,sy=cy-r.top,nz=Math.max(.2,Math.min(5,U.z*f));U.px=sx-(sx-U.px)*(nz/U.z);U.py=sy-(sy-U.py)*(nz/U.z);U.z=nz;applyT()}
+function moveN(n){const g=document.querySelector(`#und [data-n="${n.id}"]`);if(g)g.setAttribute("transform",`translate(${n.x},${n.y})`);(ADJ[n.id]||[]).forEach(e=>{const g2=document.querySelector(`#ued [data-e="${e.id}"]`),p=lineXY(e);if(g2)g2.querySelectorAll("line").forEach(l=>{l.setAttribute("x1",p[0]);l.setAttribute("y1",p[1]);l.setAttribute("x2",p[2]);l.setAttribute("y2",p[3])})})}
+function ctr(n){const[W,H]=usize();U.px=W/2-n.x*U.z;U.py=H/2-n.y*U.z;applyT()}
+function chipSync(){document.querySelectorAll("[data-ut]").forEach(b=>b.classList.toggle("on",!!U.vis[b.dataset.ut]));document.querySelectorAll("[data-ur]").forEach(b=>b.classList.toggle("on",!!U.rel[b.dataset.ur]))}
+function selN(id,c){const n=NM[id];if(!n)return;U.sel=id;U.se=null;if(!U.vis[n.t]){U.vis[n.t]=1;chipSync()}applyVis();$("#upanel").innerHTML=panelN(n);if(c)ctr(n)}
+function selE(id,c){const e=EI[id];if(!e)return;U.se=id;U.sel=null;[e.a,e.b].forEach(x=>{if(!U.vis[NM[x].t]){U.vis[NM[x].t]=1}});chipSync();applyVis();$("#upanel").innerHTML=panelE(e);if(c){const a=NM[e.a],b=NM[e.b];ctr({x:(a.x+b.x)/2,y:(a.y+b.y)/2})}}
+function clearSel(){U.sel=U.se=null;paint();$("#upanel").innerHTML=panel0()}
+const chs=a=>`<div class="chs">${a.join("")}</div>`;
+const panel0=()=>`<div class="eyebrow">Explore</div><h3 class="pt">Select a concept or a line</h3><p class="sm">Click a node to see what it means, how it connects and which books it appears in. Click a line to see why two ideas are linked and how well that link is supported.</p><h4>Shapes</h4>${chs(Object.entries(NT).map(([k,v])=>`<span class="sj"><i style="background:${v[1]}"></i>${v[0]}</span>`))}<h4>Evidence labels</h4><p class="sm">${evb("direct")} both ideas appear in the same book’s catalogue data.<br>${evb("thematic")} the ideas appear in different books and the link is an interpretation.</p>`;
+function panelN(n){let h=`<div class="eyebrow">${NT[n.t][0]}</div><h3 class="pt">${esc(n.n)}</h3>`;
+if(n.t==="subject"){const cs=KN.nodes.filter(x=>x.sb&&x.sb.includes(n.id.slice(2)));return h+`<p class="sm">${cs.length} concepts belong to this subject.</p>`+chs(cs.map(c=>`<button data-un="${c.id}">${esc(c.n)}</button>`))}
+if(n.t==="book"){const cs=KN.nodes.filter(x=>x.bk&&x.bk[n.id]);return h+`<p class="sm">${esc(n.a)}</p><h4>Concepts found</h4>`+cs.map(c=>`<div class="rl"><button data-un="${c.id}">${esc(c.n)}</button> ${evb(c.bk[n.id])}</div>`).join("")+`<p><button class="b" data-ubk="${n.id}">Open book</button></p>`}
+const rel=KN.edges.filter(e=>e.y!=="mention"&&e.y!=="member"&&(e.a===n.id||e.b===n.id));
+return h+chs(n.sb.map(s=>`<span class="sj">${KS[s]}</span>`))+`<h4>What it is</h4><p>${esc(n.e)}</p><h4>Why it matters</h4><p>${esc(n.w)}</p><h4>Practical applications</h4><p>${esc(n.ap)}</p><h4>Related concepts</h4>`+(rel.map(e=>{const o=NM[e.a===n.id?e.b:e.a];return `<div class="rl"><button data-un="${o.id}">${esc(o.n)}</button> <span class="rt" style="--c:${RT[e.y][1]}">${RT[e.y][0]}</span> ${evb(e.ev)}<div class="sm">${esc(e.r)} <a href="#" data-ue="${e.id}">Why?</a></div></div>`}).join("")||'<p class="sm">No cross-links found.</p>')+`<h4>Found in</h4>`+Object.entries(n.bk).map(([b,f])=>`<div class="rl"><button data-ubk="${b}">${esc(NM[b].n)}</button> ${evb(f)}</div>`).join("")}
+function panelE(e){const A=NM[e.a],B=NM[e.b],bk=e.bk||(e.y==="mention"?[e.a]:[]);return `<div class="eyebrow">${RT[e.y][0]}</div><h3 class="pt">${esc(A.n)} ↔ ${esc(B.n)}</h3>${evb(e.ev)}<h4>Why they are connected</h4><p>${esc(e.r)}</p>`+(e.y==="member"||e.y==="mention"?"":`<h4>${e.ev==="direct"?"Books containing both ideas":"Books where either idea appears"}</h4>`+bk.map(b=>`<div class="rl"><button data-ubk="${b}">${esc(NM[b].n)}</button></div>`).join(""))+`<div class="chs"><button data-un="${A.id}">Open ${esc(A.n)}</button><button data-un="${B.id}">Open ${esc(B.n)}</button></div>`}
+function openBook(id){const i=+id.slice(1);if(id[0]==="b"){const t=document.createElement("span");t.dataset.d=i;document.body.appendChild(t);t.click();t.remove()}else{showV("lib");const el=$("#wp"+i);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}}
+function renderDisc(){const cc=KN.edges.filter(e=>e.y!=="mention"&&e.y!=="member"),nf=b=>b[0]==="w"||(D[+b.slice(1)]&&D[+b.slice(1)].g==="Non-fiction");
+const L=cc.map(e=>{const A=NM[e.a],B=NM[e.b],all=[...new Set([...Object.keys(A.bk),...Object.keys(B.bk)])],fi=all.some(b=>!nf(b)),no=all.some(nf),cat=fi&&no?"Fiction meets non-fiction":e.y==="X"?"Contrasting perspectives":!fi?"Learning ideas that complement each other":"Different stories, same idea";return{e,A,B,all,cat,sc:all.length+(e.ev==="direct"?3:0)+(cat==="Fiction meets non-fiction"?2:0)}}).filter(x=>x.all.length>=2).sort((a,b)=>b.sc-a.sc),cnt={},out=[];
+L.forEach(x=>{cnt[x.cat]=(cnt[x.cat]||0)+1;if(cnt[x.cat]<=4)out.push(x)});
+$("#udisc").innerHTML=out.map(x=>`<div class="mc" data-ue="${x.e.id}"><div class="eyebrow">${x.cat}</div><h3>${esc(x.A.n)} ↔ ${esc(x.B.n)}</h3><div style="font-size:14px">${esc(x.e.r)}</div><div style="margin:8px 0">${evb(x.e.ev)}</div>${chs(x.all.slice(0,6).map(b=>`<span class="sj">${esc(NM[b].n)}</span>`))}</div>`).join("")||'<p class="sans muted empty">No cross-book discoveries yet.</p>'}
+function renderMeth(){$("#umeth").innerHTML=`<p><b>What is analysed.</b> For each of the 30 books the generator reads only the information stored in this catalogue: its themes, description and, for the Weekly Reading books, a topic list. It does not read the full text of any book.</p><p><b>How concepts are found.</b> A concept lexicon with alternative wordings (for example “recall” and “retrieval”) maps differently worded text to one canonical concept, so duplicates are merged. Relationships come from a rule set; a relationship only appears when both concepts were found in your books.</p><p><b>Evidence labels.</b> ${evb("direct")} both concepts appear in the same book’s catalogue data. ${evb("thematic")} the concepts come from different books and the link is an interpretation. The Weekly Reading topic lists come from the books’ published descriptions and well-known content and have not been checked against the full text.</p><p><b>Updating.</b> The network is stored with your saved data and rebuilt automatically when any book’s catalogue information changes, or on demand with “Regenerate network”. Positions you set by dragging are kept until you regenerate.</p><p><b>What needs an AI connection.</b> ${EXTRACTORS.filter(x=>!x.enabled).map(x=>`${x.label} needs ${x.needs}.`).join(" ")} Without it, concepts that are not in the lexicon cannot be discovered, and nothing is read beyond the catalogue data. The extractor list is built to accept an AI extractor later.</p>`}
+function uniStats(){const cs=KN.nodes.filter(n=>["concept","theory","app"].includes(n.t)),cc=KN.edges.filter(e=>e.y!=="mention"&&e.y!=="member"),bs=new Set();cs.forEach(c=>Object.keys(c.bk).forEach(b=>bs.add(b)));
+$("#ukp").innerHTML=kc([[cs.length,"Concepts, theories & applications"],[KN.nodes.filter(n=>n.t==="subject").length,"Broad subjects"],[cc.length,"Relationships"],[cc.filter(e=>e.ev==="direct").length,"Directly supported"],[cc.filter(e=>e.ev==="thematic").length,"Thematic interpretations"],[bs.size+" / "+kbooks().length,"Books with identified concepts"]])}
+function uniShow(){if(!KN||KN.sig!==ksig()){KN=genKN();save();U.drawn=0}
+if(!U.init){initU();U.init=1}
+if(!U.drawn){drawKN();$("#upanel").innerHTML=panel0();renderDisc();renderMeth()}else{applyVis()}
+uniStats()}
+function uniFilters(){$("#ubk").innerHTML='<option value="">All books</option>'+KN.nodes.filter(n=>n.t==="book").map(n=>`<option value="${n.id}">${esc(n.n)}</option>`).join("");$("#usj").innerHTML='<option value="">All subjects</option>'+KN.nodes.filter(n=>n.t==="subject").sort((a,b)=>a.n<b.n?-1:1).map(n=>`<option value="${n.id.slice(2)}">${esc(n.n)}</option>`).join("")}
+function initU(){const g=$("#ugraph");let drag=null,pan=null,ed=null,pin=0;const pts=new Map(),dist=()=>{const a=[...pts.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+if(!KN||KN.sig!==ksig()){KN=genKN();save()}uniFilters();
+$("#utog").innerHTML=[["concept","Concepts"],["theory","Theories & frameworks"],["app","Applications"],["subject","Subjects"],["book","Books"]].map(([k,t])=>`<button class="chip" data-ut="${k}"><i style="background:${NT[k][1]}"></i>${t}</button>`).join("");
+$("#uleg").innerHTML=Object.entries(RT).map(([k,v])=>`<button class="chip" data-ur="${k}"><svg width="30" height="8"><line x1="0" y1="4" x2="30" y2="4" stroke="${v[1]}" stroke-width="2.4"${v[2]?` stroke-dasharray="${v[2]}"`:""}/></svg>${v[0]}</button>`).join("");chipSync();
+g.addEventListener("wheel",e=>{e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
+g.addEventListener("pointerdown",e=>{if(e.target.closest(".uzoom"))return;pts.set(e.pointerId,[e.clientX,e.clientY]);if(g.setPointerCapture)try{g.setPointerCapture(e.pointerId)}catch(x){}
+if(pts.size===2){pin=dist();drag=pan=ed=null;return}const nn=e.target.closest(".un"),eh=e.target.closest(".ue");
+if(nn)drag={id:nn.dataset.n,x:e.clientX,y:e.clientY,m:0};else{pan={x:e.clientX,y:e.clientY,m:0};ed=eh?eh.dataset.e:null}});
+g.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+if(pts.size===2&&pin){const d=dist(),a=[...pts.values()];zoomAt((a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2,d/pin);pin=d;return}
+if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.m+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;if(drag.m>4){const n=NM[drag.id];n.x+=dx/U.z;n.y+=dy/U.z;moveN(n)}}
+else if(pan){const dx=e.clientX-pan.x,dy=e.clientY-pan.y;pan.m+=Math.abs(dx)+Math.abs(dy);pan.x=e.clientX;pan.y=e.clientY;if(pan.m>4){U.px+=dx;U.py+=dy;applyT()}}});
+const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pin=0;if(drag){if(drag.m<=4)selN(drag.id);else save()}else if(pan&&pan.m<=4){if(ed)selE(ed);else clearSel()}drag=pan=ed=null};
+g.addEventListener("pointerup",up);g.addEventListener("pointercancel",up);
+$("#usq").addEventListener("input",e=>{U.q=e.target.value;const q=U.q.trim().toLowerCase(),r=q?KN.nodes.filter(n=>nmatch(n,q)).slice(0,8):[];$("#usr").innerHTML=r.map(n=>`<button data-us="${n.id}"><i style="background:${NT[n.t][1]}"></i>${esc(n.n)} <small>${NT[n.t][0]}</small></button>`).join("");paint()});
+$("#ubk").addEventListener("change",e=>{U.bk=e.target.value;if(U.bk&&!U.vis.book){U.vis.book=1;chipSync()}applyVis();fit()});
+$("#usj").addEventListener("change",e=>{U.sj=e.target.value;applyVis();fit()})}
+function resetU(){U.vis={concept:1,theory:1,app:1,subject:1,book:0};Object.keys(U.rel).forEach(k=>U.rel[k]=1);U.bk=U.sj=U.q="";U.sel=U.se=null;$("#ubk").value="";$("#usj").value="";$("#usq").value="";$("#usr").innerHTML="";chipSync();applyVis();fit();$("#upanel").innerHTML=panel0()}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-un]");if(a){e.preventDefault();selN(a.dataset.un,true);return}const b=e.target.closest("[data-ubk]");if(b){openBook(b.dataset.ubk);return}const c=e.target.closest("[data-ue]");if(c){e.preventDefault();selE(c.dataset.ue,true);const gg=$("#ugraph");if(c.classList.contains("mc")&&gg.scrollIntoView)gg.scrollIntoView({behavior:"smooth",block:"center"});return}
+const sr=e.target.closest("[data-us]");if(sr){$("#usr").innerHTML="";selN(sr.dataset.us,true);return}const t=e.target.closest("[data-ut]");if(t){U.vis[t.dataset.ut]=U.vis[t.dataset.ut]?0:1;chipSync();applyVis();return}const r=e.target.closest("[data-ur]");if(r){U.rel[r.dataset.ur]=U.rel[r.dataset.ur]?0:1;chipSync();applyVis();return}
+const id=e.target.id;if(id==="uzin")zoomAt(...(()=>{const q=$("#ugraph").getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2,1.25]})());else if(id==="uzout")zoomAt(...(()=>{const q=$("#ugraph").getBoundingClientRect();return[q.left+q.width/2,q.top+q.height/2,.8]})());else if(id==="ufit")fit();else if(id==="ureset")resetU();else if(id==="uregen"){KN=genKN();save();drawKN();uniFilters();resetU();renderDisc();renderMeth();uniStats()}});
+function showV(v){["dash","lib","stats","uni"].forEach(x=>$("#v-"+x).classList.toggle("on",x===v));document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));document.querySelector("header").style.display=(v==="dash"||v==="uni")?"none":"";if(v==="uni")uniShow();window.scrollTo(0,0)}
+$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(b)showV(b.dataset.v)});
+document.addEventListener("click",e=>{const s=e.target.closest("[data-star]");if(s){const id=s.dataset.star;XR[id]=XR[id]||{};XR[id].s=+s.dataset.n;save();refRate(id);return}const c=e.target.closest("[data-clr]");if(c){const id=c.dataset.clr;if(XR[id])delete XR[id].s;save();refRate(id);return}const f=e.target.closest("[data-fav]");if(f){const id=f.dataset.fav;XR[id]=XR[id]||{};XR[id].f=XR[id].f?0:1;save();refRate(id);return}const w=e.target.closest("[data-wopen]");if(w){showV("lib");const el=$("#wp"+w.dataset.wopen);if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"smooth",block:"start"})}});
+
+document.addEventListener("click",e=>{const b=e.target.closest("[data-d],.t");if(!b)return;if(e.target.closest("#m,[data-fav]"))return;const i=+(b.dataset.d??b.dataset.i);if(isNaN(i))return;const d=D[i],r=[["Edition (approx.)",d.ed],["First published",d.y],["Pages",d.p+" (approx.)"],["Genre",d.g],["English level (est.)",`${d.lv} — my estimate, not an official rating`],["Difficulty (est.)",d.df+"/10 for an English learner"],["Themes",d.th],["Awards",(d.at?AT[d.at]+": ":"")+d.aw],["Sales / popularity",d.sa?`${d.sa} [${d.sc} level]`:"Not publicly disclosed"],["Reading time",`${Math.ceil(d.p/20)}–${Math.ceil(d.p/15)} days (${Math.ceil(d.p/17.5)} at 17.5 pages/day)`]];
+if(i===0)r.push(["Series (info only)","The Perilous Journey (2008) · The Prisoner’s Dilemma (2009) · The Extraordinary Education of Nicholas Benedict (prequel, 2012) · The Riddle of Ages (puzzle book, 2019)"]);
+MI=i;const v=VI[i],th=TH[v[0]];$("#mb").innerHTML=`<div class="mh" style="--bg:${th[0]};--fg:${th[1]};--ac:${th[2]}"><svg class="art" viewBox="0 0 200 300" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">${art(v[1],th[2],th[1])}</svg><div class="mhb"><div class="eyebrow" style="color:inherit;opacity:.8">No. ${i+1} of 27${d.sr?" · Series":""}</div><h2>${sn(d)}</h2><div>${d.a}</div></div></div><p>${d.ds}</p><div class="pr"><div class="bar"><i id="mpb" style="width:${P(i)/d.p*100}%"></i></div><div class="sans" id="mpl" style="font-size:13px;margin:6px 0"><b>${P(i)} / ${d.p} pages</b> · ${d.p-P(i)} remaining</div><div class="stp"><button data-m="${i}" data-n="-10">−10</button><button data-m="${i}" data-n="-1">−</button><input type="number" id="mpi" data-mr="1" min="0" max="${d.p}" value="${P(i)}" aria-label="Pages read"><button data-m="${i}" data-n="1">+</button><button data-m="${i}" data-n="10">+10</button></div></div>${ratebox("b"+i)}<dl>${r.map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join("")}<dt>Sources</dt><dd><a href="https://en.wikipedia.org/wiki/${d.wk}" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://openlibrary.org/search?q=${encodeURIComponent(d.t.replace(/ \(Young.*/,"")+" "+d.a)}" target="_blank" rel="noopener">Open Library</a></dd></dl><p><button class="b" id="x">Close</button></p>`;$("#m").classList.add("o")});
+$("#m").addEventListener("click",e=>{if(e.target.id==="m"||e.target.id==="x")$("#m").classList.remove("o")});
+const R=[["Most challenging in English",[27,26,25,15],"Longest and densest: Dumas and White are 19th/20th-century prose at 677–1,276 pages; Rothfuss is lyrical; Pullman is philosophical."],
+["Easiest to start with",[5,23,1,7,16],"Short, clear sentences and strong plots. The Outsiders (192 pp) is the gentlest; A Monster Calls is short and emotional."],
+["Most significant literary awards",[6,15,23,7,8,13],"Carnegie Medal (Northern Lights, A Monster Calls), Newbery Medal (The Giver, The Girl Who Drank the Moon, The Last Cuentista) and Whitbread (The Curious Incident)."],
+["Best for critical thinking",[9,10,7,15,18],"Propaganda, censorship, conformity and ethics of power: Animal Farm, Fahrenheit 451, The Giver, Northern Lights, Scythe."],
+["Most science, engineering and real-world knowledge",[19,20,21],"Weir’s two novels are built on problem-solving with real physics and chemistry; Kamkwamba’s true story is practical engineering from scrap."],
+["Adventure, humour and storytelling",[11,4,3,14,17,27,1],"The Hobbit and The Count of Monte Cristo for classic adventure; Hitchhiker’s, Wee Free Men and Bartimaeus for humour; Six of Crows for heists."]];
+$("#rec").innerHTML=R.map(r=>`<div class="panel"><h3>${r[0]}</h3><p>${r[2]}</p><ul>${r[1].map(n=>`<li>${n}. ${D[n-1].t.replace(/ \(Young.*/,"")} <span class="sans" style="color:var(--mut);font-size:12px">${D[n-1].lv} · ${D[n-1].p} pp</span></li>`).join("")}</ul></div>`).join("");
+
+/* ===== Data, backup and cloud sync ===== */
+const snapshot=()=>({b:st,mg:MG,wx:WX,x:XR,up:UP,bl:BL});
+const persistLocal=()=>{try{localStorage.setItem("rc2",JSON.stringify({...snapshot(),kn:KN}))}catch(e){}};
+function applyState(o){st=o.b||{};const dw=[{t:336,r:0,last:null,prev:null},{t:256,r:0,last:null,prev:null}];
+Object.keys(MG).forEach(k=>delete MG[k]);Object.assign(MG,{t:208,r:0,last:null,prev:null},o.mg||{});
+WX.forEach((w,i)=>{Object.keys(w).forEach(k=>delete w[k]);Object.assign(w,dw[i],(o.wx||[])[i]||{})});
+XR=o.x||{};UP=o.up||{};BL=o.bl||{};D.forEach(d=>{d.p=d.p0;const x=st[d.i];if(x&&x.t>0)d.p=x.t});
+persistLocal();calc();wkInit();render();mgr();ov();if(U.drawn)applyVis()}
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),6000)}
+const RCS=(()=>{const cfg=window.RC_CONFIG&&window.RC_CONFIG.url&&window.RC_CONFIG.anonKey?window.RC_CONFIG:null,M="rc2sync",A="rc2auth";
+const rd=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}},wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let meta=Object.assign({dirty:false,version:0,uid:null,at:0},rd(M)||{}),ses=rd(A),timer=null,busy=false,msg="",conf=null,again=false,pend=null;
+const isEmpty=o=>!Object.values(o.b||{}).some(v=>v&&(v.r>0||v.t||v.s))&&!Object.keys(o.x||{}).length&&!Object.keys(o.up||{}).length&&!((o.mg||{}).r>0)&&!(o.wx||[]).some(w=>w&&w.r>0);
+function backup(o,why){try{localStorage.setItem("rc2_backup_"+Date.now(),JSON.stringify({why,at:new Date().toISOString(),o}));Object.keys(localStorage).filter(k=>k.startsWith("rc2_backup_")).sort().slice(0,-3).forEach(k=>localStorage.removeItem(k))}catch(e){}}
+const backups=()=>Object.keys(localStorage).filter(k=>k.startsWith("rc2_backup_")).sort();
+async function call(path,o={},useTok=true){const h={apikey:cfg.anonKey,"Content-Type":"application/json",Authorization:"Bearer "+(useTok&&ses?ses.access_token:cfg.anonKey),...(o.headers||{})};let r;try{r=await fetch(cfg.url+path,{...o,headers:h})}catch(e){return{ok:false,s:0,j:null}}let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,s:r.status,j}}
+function setS(j){ses={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600),user:{id:j.user.id,email:j.user.email}};wr(A,ses)}
+async function ensure(){if(!ses)return false;if(ses.expires_at-Date.now()/1000<60){const r=await call("/auth/v1/token?grant_type=refresh_token",{method:"POST",body:JSON.stringify({refresh_token:ses.refresh_token})},false);if(!r.ok){if(r.s===400||r.s===401){ses=null;wr(A,null);panel()}return false}setS(r.j)}return true}
+function touch(){meta.dirty=true;meta.t=Date.now();wr(M,meta);if(cfg&&ses){clearTimeout(timer);timer=setTimeout(()=>sync(),2500)}stat()}
+async function push(rv,local){const p=await call("/rest/v1/reading_state?version=eq."+rv,{method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify({data:local,version:rv+1,updated_at:new Date().toISOString()})});
+if(p.ok&&Array.isArray(p.j)&&p.j.length){meta={...meta,uid:ses.user.id,version:rv+1,dirty:false,at:Date.now()};wr(M,meta);msg="Synced";return true}
+if(p.ok){again=true;return false}msg="Sync failed ("+p.s+")";return false}
+function askConflict(row,local){conf={row,local};$("#sdlg").innerHTML=`<div class="sbox"><div class="eyebrow">Two versions found</div><h3>Choose which progress to keep</h3><p>This device and the cloud both hold reading data that differ. The version you do not choose is saved as a safety backup on this device first.</p><p class="sm">Cloud: last updated ${new Date(row.updated_at).toLocaleString("en-GB")}${meta.t?" · This device: changed "+new Date(meta.t).toLocaleString("en-GB"):""}</p><div class="chs"><button class="b" data-sc="cloud">Use the cloud version</button><button class="b" data-sc="device">Keep this device’s version</button></div></div>`;$("#sdlg").classList.add("on")}
+async function resolve(c){if(!conf)return;const{row,local}=conf;conf=null;$("#sdlg").classList.remove("on");
+if(c==="cloud"){backup(local,"replaced by cloud copy");applyState(row.data||{});meta={uid:ses.user.id,version:row.version,dirty:false,t:Date.now(),at:Date.now()};wr(M,meta);msg="Using the cloud version"}
+else{backup(row.data,"replaced by this device");meta={...meta,uid:ses.user.id,version:row.version,dirty:true};wr(M,meta);await sync();return}stat()}
+async function sync(){if(!cfg||busy||conf||!navigator.onLine||!(await ensure())){stat();return}busy=true;stat();
+try{const g=await call("/rest/v1/reading_state?select=data,version,updated_at&limit=1");if(!g.ok){msg="Could not reach the cloud ("+g.s+")";return}
+const row=g.j&&g.j[0],local=snapshot();
+if(!row){if(!isEmpty(local)||meta.dirty){const p=await call("/rest/v1/reading_state",{method:"POST",headers:{Prefer:"return=representation"},body:JSON.stringify({data:local,version:1})});if(p.ok){meta={...meta,uid:ses.user.id,version:1,dirty:false,at:Date.now()};wr(M,meta);msg="Uploaded your progress"}else msg="Upload failed ("+p.s+")"}else{meta={...meta,uid:ses.user.id,version:0,at:Date.now()};wr(M,meta);msg="Connected"}return}
+const rv=row.version,same=meta.uid===ses.user.id&&meta.version===rv;
+if(same){if(meta.dirty)await push(rv,local);else{meta.at=Date.now();wr(M,meta);msg="Up to date"}return}
+if(meta.uid===ses.user.id&&meta.version>0&&!meta.dirty){applyState(row.data||{});meta={...meta,version:rv,at:Date.now()};wr(M,meta);msg="Updated from the cloud";return}
+if(isEmpty(local)&&!meta.dirty){applyState(row.data||{});meta={uid:ses.user.id,version:rv,dirty:false,t:Date.now(),at:Date.now()};wr(M,meta);msg="Loaded your cloud progress";return}
+askConflict(row,local)}finally{busy=false;stat();if(again){again=false;setTimeout(sync,50)}}}
+async function signIn(kind,email,pw){if(!cfg)return"Cloud sync is not set up.";if(!email||!pw)return"Enter your email and password.";
+const r=kind==="up"?await call("/auth/v1/signup",{method:"POST",body:JSON.stringify({email,password:pw})},false):await call("/auth/v1/token?grant_type=password",{method:"POST",body:JSON.stringify({email,password:pw})},false);
+if(!r.ok)return r.s===0?"You appear to be offline.":(r.j&&(r.j.msg||r.j.error_description||r.j.message))||"Could not sign in.";
+if(r.j&&r.j.access_token){setS(r.j);panel();await sync();return""}return"Check your email to confirm the account, then sign in."}
+function signOut(){ses=null;wr(A,null);msg="Signed out. Your data stays on this device.";panel()}
+const PWA=!!window.__PWA;
+function stat(){const e=$("#sstat");if(!e)return;const off=!navigator.onLine;$("#offb").classList.toggle("on",off);
+const local=meta.dirty?"Changes saved on this device":"Saved on this device";
+let t=!cfg?"Saved on this device only. Cloud sync is not set up in this copy of the app.":!ses?local+" · Not signed in, so nothing is syncing":busy?"Syncing…":off?local+" · Offline, will sync when you reconnect":meta.dirty?local+" · Waiting to sync":"Synced"+(meta.at?" at "+new Date(meta.at).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"}):"")+(msg&&msg!=="Synced"?" · "+msg:"");
+e.textContent=t}
+function panel(){const el=$("#syncp");if(!el)return;const bk=backups().length;
+const acct=!cfg?`<p class="sm">To sync between devices, deploy the app with a Supabase project (see the README). Until then, use Export and Import below to move your data.</p>`:ses?`<p>Signed in as <b>${esc(ses.user.email)}</b></p><div class="chs"><button class="b" data-sa="now">Sync now</button><button class="b" data-sa="out">Sign out</button></div>`:`<div class="sform"><label>Email</label><input id="sem" type="email" autocomplete="email"><label>Password</label><input id="spw" type="password" autocomplete="current-password"><div class="chs" style="margin-top:12px"><button class="b" data-sa="in">Sign in</button><button class="b" data-sa="up">Create account</button></div><p class="sm" id="serr"></p><p class="sm">Your progress is private to your account. After creating your account, turn off new sign-ups in Supabase.</p></div>`;
+el.innerHTML=`<div class="syncs" id="sstat"></div>${acct}<h4>Backup</h4><div class="chs"><button class="b" data-sa="export">Export backup</button><button class="b" data-sa="import">Import backup</button>${bk?'<button class="b" data-sa="restore">Restore last safety backup</button>':""}</div><div id="sbox"></div><h4>Offline and online</h4><p class="sm"><b>Works without internet${PWA?"":" (in the installed app)"}:</b> reading progress, ratings, reviews, statistics, the Knowledge Universe and every page you have already opened. Changes are kept on this device and sync later.<br><b>Needs internet:</b> signing in, syncing between devices, and installing app updates.</p>`;stat()}
+document.addEventListener("click",async e=>{const sc=e.target.closest("[data-sc]");if(sc){resolve(sc.dataset.sc);return}const b=e.target.closest("[data-sa]");if(!b)return;const a=b.dataset.sa,box=$("#sbox");
+if(a==="in"||a==="up"){b.disabled=true;const er=await signIn(a,$("#sem").value.trim(),$("#spw").value);b.disabled=false;const x=$("#serr");if(x)x.textContent=er}
+else if(a==="out")signOut();else if(a==="now"){await sync();toast(msg||"Done")}
+else if(a==="export"){box.innerHTML=`<textarea id="sjson" rows="6" readonly aria-label="Backup data"></textarea><div class="chs"><button class="b" data-sa="dl">Download file</button><button class="b" data-sa="copy">Copy</button></div>`;const ta=$("#sjson");ta.value=JSON.stringify({app:"reading-tracker",v:1,exported:new Date().toISOString(),data:snapshot()});ta.focus();ta.select()}
+else if(a==="copy"){const ta=$("#sjson");ta.select();try{await navigator.clipboard.writeText(ta.value)}catch(x){try{document.execCommand("copy")}catch(y){}}toast("Copied. Paste it somewhere safe.")}
+else if(a==="dl"){const bl=new Blob([$("#sjson").value],{type:"application/json"}),u=URL.createObjectURL(bl),l=document.createElement("a");l.href=u;l.download="reading-tracker-backup-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+else if(a==="import"){box.innerHTML=`<p class="sm">Paste a backup below or choose a file. Your current data is saved as a safety backup before anything is replaced.</p><textarea id="sjson" rows="6" aria-label="Backup to import"></textarea><input type="file" id="sfile" accept=".json,application/json"><div class="chs"><button class="b" data-sa="doimport">Import</button></div><p class="sm" id="serr2"></p>`}
+else if(a==="doimport"){let o;try{o=JSON.parse($("#sjson").value);if(o&&o.data)o=o.data;if(!o||typeof o!=="object"||(!o.b&&!o.mg&&!o.wx))throw 0}catch(x){$("#serr2").textContent="That does not look like a reading tracker backup.";return}pend=o;$("#serr2").innerHTML=`Replace the data on this device with this backup? <button class="b" data-sa="confirm">Replace</button> <button class="b" data-sa="cancel">Cancel</button>`}
+else if(a==="confirm"&&pend){backup(snapshot(),"before import");applyState(pend);pend=null;save();box.innerHTML="";toast("Backup imported");stat()}
+else if(a==="cancel"){pend=null;box.innerHTML=""}
+else if(a==="restore"){const k=backups().pop();try{const o=JSON.parse(localStorage.getItem(k)).o;pend=o;box.innerHTML=`<p class="sm">Restore the safety backup from ${new Date(JSON.parse(localStorage.getItem(k)).at).toLocaleString("en-GB")}? <button class="b" data-sa="confirm">Restore</button> <button class="b" data-sa="cancel">Cancel</button></p>`}catch(x){}}});
+document.addEventListener("change",e=>{if(e.target.id==="sfile"&&e.target.files[0]){const f=new FileReader();f.onload=()=>{$("#sjson").value=f.result};f.readAsText(e.target.files[0])}});
+function init(){panel();if(cfg){window.addEventListener("online",()=>sync());window.addEventListener("offline",stat);document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync()});setInterval(()=>{if(!document.hidden)sync()},30000);if(ses)sync()}else{window.addEventListener("online",stat);window.addEventListener("offline",stat)}stat()}
+return{touch,sync,signIn,init,cfg:()=>cfg,meta:()=>meta,session:()=>ses}})();
+window.RCS=RCS;
+showV("dash");wkInit();render();mgr();RCS.init();
+if(window.__PWA&&"serviceWorker"in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had)toast("The app was updated. Reload to use the new version.")});addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+const hb=()=>{const b=$("#boot");if(b)b.classList.add("h")};(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(hb,200));setTimeout(hb,1800);
+</script></body></html>
